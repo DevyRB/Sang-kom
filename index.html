@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สำนักสอบหลวง — ออเจ้าเตรียมสอบปลายภาค สังคมศึกษา ม.4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — MODERN RATTANAKOSIN / AYUTTHAYA BORDERLESS LUXURY
+       ===================================================================== */
+    :root {
+      --font-display: 'Charm', cursive;
+      --font-serif: 'Noto Serif Thai', serif;
+      --font-body: 'Sarabun', sans-serif;
+
+      /* Dark Royal Mode (ราตรีลายรดน้ำ) — Default */
+      --bg-base: #140B08;
+      --bg-mid: #23140F;
+      --bg-top: #1A0F0B;
+      --bg-grad: radial-gradient(ellipse 120% 80% at 50% -10%, rgba(197, 155, 39, 0.14), transparent 60%),
+                 radial-gradient(ellipse 90% 60% at 90% 90%, rgba(122, 28, 28, 0.18), transparent 55%),
+                 linear-gradient(165deg, #1A0F0B 0%, #261510 48%, #140B08 100%);
+      --surface-1: rgba(43, 27, 21, 0.78);
+      --surface-2: rgba(58, 36, 27, 0.72);
+      --surface-3: rgba(28, 17, 13, 0.84);
+      --surface-glass: rgba(26, 15, 11, 0.72);
+      --surface-hover: rgba(197, 155, 39, 0.11);
+      --hairline: rgba(230, 201, 115, 0.18);
+      --hairline-strong: rgba(230, 201, 115, 0.36);
+
+      --text-primary: #F7EFE1;
+      --text-secondary: #D8C7AF;
+      --text-muted: #A69279;
+
+      --gold: #E6C973;
+      --gold-deep: #C59B27;
+      --gold-glow: rgba(230, 201, 115, 0.24);
+      --crimson: #B83333;
+      --crimson-deep: #7A1C1C;
+      --jade: #388E68;
+      --jade-soft: rgba(56, 142, 104, 0.18);
+      --amber: #D49E2A;
+      --danger: #D9534F;
+      --danger-soft: rgba(217, 83, 79, 0.16);
+
+      --shadow-soft: 0 18px 42px -12px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 175, 0.08);
+      --cert-bg: linear-gradient(155deg, #2A1912 0%, #1C100C 52%, #26150E 100%);
+      --cert-text: #F6ECDA;
+      --cert-sub: #D6C19F;
+      --watermark-opacity: 0.06;
+    }
+
+    html[data-theme="light"] {
+      /* Light Royal Mode (ทิวาสมุดข่อย) */
+      --bg-base: #F2E6CC;
+      --bg-mid: #F7EFE0;
+      --bg-top: #FAF3E3;
+      --bg-grad: radial-gradient(ellipse 110% 70% at 50% -10%, rgba(197, 155, 39, 0.16), transparent 60%),
+                 radial-gradient(ellipse 80% 60% at 85% 95%, rgba(122, 28, 28, 0.07), transparent 55%),
+                 linear-gradient(165deg, #FAF3E3 0%, #F5EBDA 50%, #EFE2C8 100%);
+      --surface-1: rgba(255, 253, 248, 0.88);
+      --surface-2: rgba(250, 243, 227, 0.86);
+      --surface-3: rgba(244, 234, 213, 0.9);
+      --surface-glass: rgba(250, 243, 227, 0.82);
+      --surface-hover: rgba(184, 134, 11, 0.10);
+      --hairline: rgba(122, 92, 48, 0.18);
+      --hairline-strong: rgba(160, 120, 40, 0.36);
+
+      --text-primary: #3B2820;
+      --text-secondary: #5C4337;
+      --text-muted: #846A5A;
+
+      --gold: #9E7312;
+      --gold-deep: #B8860B;
+      --gold-glow: rgba(184, 134, 11, 0.18);
+      --crimson: #8B2626;
+      --crimson-deep: #7A1C1C;
+      --jade: #2D6A4F;
+      --jade-soft: rgba(45, 106, 79, 0.12);
+      --amber: #B8860B;
+      --danger: #B33434;
+      --danger-soft: rgba(179, 52, 52, 0.12);
+
+      --shadow-soft: 0 16px 38px -12px rgba(72, 45, 24, 0.16);
+      --shadow-card: 0 10px 26px -10px rgba(72, 45, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --cert-bg: linear-gradient(155deg, #FFFDF8 0%, #F7EDD7 55%, #FFFBF2 100%);
+      --cert-text: #3B2820;
+      --cert-sub: #694D3E;
+      --watermark-opacity: 0.08;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background: var(--bg-base);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient Silk Texture Overlay (Edge-to-Edge) */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      opacity: 0.035;
+      background-image: repeating-linear-gradient(
+        45deg, rgba(230,201,115,0.6) 0px, rgba(230,201,115,0.6) 1px, transparent 1px, transparent 18px
+      ), repeating-linear-gradient(
+        -45deg, rgba(230,201,115,0.4) 0px, rgba(230,201,115,0.4) 1px, transparent 1px, transparent 18px
+      );
+    }
+
+    /* Ambient Floating Canvas */
+    #ambientCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+
+    /* Celebration Canvas */
+    #confettiCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 90;
+    }
+
+    .app-shell {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* Typography helpers */
+    .font-display { font-family: var(--font-display); }
+    .font-serif { font-family: var(--font-serif); }
+    .text-gold { color: var(--gold); }
+    .text-crimson { color: var(--crimson); }
+    .text-jade { color: var(--jade); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Glass Borderless Sticky Navigation Dock */
+    .top-dock {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--hairline), 0 12px 30px -14px rgba(0,0,0,0.35);
+      padding: 10px 16px;
+    }
+    .dock-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer; user-select: none;
+    }
+    .brand-mini svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .brand-mini-title {
+      font-family: var(--font-display); font-size: 1.4rem; line-height: 1;
+      color: var(--gold); font-weight: 700;
+    }
+    .brand-mini-sub {
+      font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.02em;
+    }
+
+    .nav-tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+      max-width: 100%;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      border: 0; background: transparent; color: var(--text-secondary);
+      font-family: var(--font-body); font-size: 0.88rem; font-weight: 500;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer;
+      white-space: nowrap; transition: all 0.22s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-tab:hover { background: var(--surface-hover); color: var(--text-primary); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(197,155,39,0.22), rgba(122,28,28,0.22));
+      color: var(--gold); font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--hairline-strong);
+    }
+
+    .dock-actions {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .icon-btn {
+      border: 0; background: var(--surface-2); color: var(--text-secondary);
+      width: 36px; height: 36px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s ease;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      font-size: 1rem;
+    }
+    .icon-btn:hover { color: var(--gold); background: var(--surface-hover); transform: translateY(-1px); }
+    .icon-btn.active { color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+
+    /* Main Container */
+    .main-container {
+      width: 100%; max-width: 1120px; margin: 0 auto;
+      padding: 20px 16px 64px; flex: 1;
+    }
+
+    /* Borderless Layered Surface Card */
+    .surface-card {
+      position: relative;
+      background: var(--surface-1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .surface-card::after {
+      content: ""; position: absolute; left: 10%; right: 10%; top: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.45; pointer-events: none;
+    }
+    .surface-soft {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center; padding: 26px 16px 20px; position: relative;
+    }
+    .hero-seal {
+      width: 78px; height: 78px; margin: 0 auto 10px;
+      filter: drop-shadow(0 8px 20px rgba(122, 28, 28, 0.45));
+      animation: floatSeal 5.5s ease-in-out infinite;
+    }
+    @keyframes floatSeal {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      line-height: 1.15; margin: 0;
+      background: linear-gradient(135deg, var(--gold) 0%, #FFF2CC 48%, var(--gold-deep) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 2px 24px rgba(197, 155, 39, 0.25);
+    }
+    html[data-theme="light"] .hero-title {
+      background: linear-gradient(135deg, #7A1C1C 0%, #A93226 48%, #9E7312 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      font-family: var(--font-serif); font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--text-secondary); margin: 6px auto 0; max-width: 680px;
+    }
+
+    /* Thai Kanok Divider */
+    .thai-divider {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 18px auto; max-width: 420px; opacity: 0.72;
+    }
+    .thai-divider::before, .thai-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .thai-divider::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* Stat Strip */
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .stat-pill {
+      background: var(--surface-1);
+      border-radius: 18px; padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); }
+    .stat-value {
+      font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      border: 0; cursor: pointer; font-family: var(--font-body);
+      font-weight: 600; font-size: 0.95rem;
+      padding: 11px 20px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.22s ease; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #B83333 0%, #7A1C1C 100%);
+      color: #FFF7E8;
+      box-shadow: 0 10px 26px -8px rgba(122, 28, 28, 0.75), inset 0 1px 0 rgba(255, 224, 166, 0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #CC3E3E 0%, #8C2222 100%);
+      transform: translateY(-1px);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #E6C973 0%, #B8860B 100%);
+      color: #24140B;
+      box-shadow: 0 10px 24px -8px rgba(197, 155, 39, 0.55);
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--gold); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 10px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* Grid Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    /* Category Chip Cards */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .cat-chip {
+      position: relative; border: 0; text-align: left; cursor: pointer;
+      background: var(--surface-2); border-radius: 14px; padding: 12px 14px;
+      color: var(--text-secondary);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: all 0.2s ease; display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-body);
+    }
+    .cat-chip:hover { background: var(--surface-hover); }
+    .cat-chip.selected {
+      background: linear-gradient(135deg, rgba(197,155,39,0.14), rgba(43,27,21,0.5));
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1.5px var(--cat-color, var(--gold)), 0 6px 18px -8px rgba(0,0,0,0.4);
+    }
+    html[data-theme="light"] .cat-chip.selected {
+      background: rgba(255,253,248,0.95);
+    }
+    .cat-dot {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+      background: var(--cat-color, var(--gold-deep)); color: #fff;
+      box-shadow: 0 4px 12px -4px rgba(0,0,0,0.35);
+    }
+    .cat-meta { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Mode Cards */
+    .mode-card {
+      border: 0; text-align: left; cursor: pointer; font-family: var(--font-body);
+      background: var(--surface-2); border-radius: 16px; padding: 15px;
+      color: var(--text-secondary);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: all 0.2s ease; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mode-card.selected {
+      background: linear-gradient(145deg, rgba(197,155,39,0.16), rgba(122,28,28,0.16));
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1.5px var(--gold);
+    }
+    .mode-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.02rem; color: var(--text-primary); }
+
+    /* Custom Range Slider */
+    input[type="range"].royal-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: var(--surface-3); outline: none;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    input[type="range"].royal-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+      border-radius: 50%; background: linear-gradient(135deg, #F5DF98, #B8860B);
+      cursor: pointer; box-shadow: 0 0 0 4px rgba(230,201,115,0.22), 0 4px 10px rgba(0,0,0,0.4);
+    }
+    input[type="range"].royal-slider::-moz-range-thumb {
+      width: 22px; height: 22px; border: 0; border-radius: 50%;
+      background: linear-gradient(135deg, #F5DF98, #B8860B); cursor: pointer;
+    }
+
+    /* Quick Chips */
+    .quick-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 0; cursor: pointer; font-family: var(--font-body); font-size: 0.84rem;
+      padding: 6px 13px; border-radius: 999px; background: var(--surface-3);
+      color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: all 0.2s ease;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: rgba(197,155,39,0.2); color: var(--gold);
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 0;
+    }
+    .toggle {
+      position: relative; width: 44px; height: 24px; flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-track {
+      position: absolute; inset: 0; border-radius: 999px; cursor: pointer;
+      background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: 0.25s;
+    }
+    .toggle-track::before {
+      content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+      border-radius: 50%; background: var(--text-muted); transition: 0.25s;
+    }
+    .toggle input:checked + .toggle-track {
+      background: linear-gradient(135deg, #B83333, #C59B27);
+    }
+    .toggle input:checked + .toggle-track::before {
+      transform: translateX(20px); background: #FFFDF8;
+    }
+
+    /* Exam Room */
+    .exam-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: var(--surface-2); color: var(--text-secondary);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .badge-timer.warning {
+      background: rgba(217, 83, 79, 0.2); color: #FF9490;
+      box-shadow: inset 0 0 0 1px #D9534F;
+      animation: pulseWarn 1s infinite;
+    }
+    @keyframes pulseWarn { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .badge-streak {
+      background: linear-gradient(135deg, rgba(212,158,42,0.28), rgba(184,51,51,0.28));
+      color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold);
+    }
+    .progress-track {
+      width: 100%; height: 7px; border-radius: 999px;
+      background: var(--surface-3); overflow: hidden; margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #7A1C1C, #C59B27, #F5DF98);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-family: var(--font-serif); font-size: clamp(1.08rem, 2.2vw, 1.3rem);
+      font-weight: 600; line-height: 1.65; margin: 10px 0 18px;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      width: 100%; border: 0; text-align: left; cursor: pointer;
+      background: var(--surface-2); color: var(--text-primary);
+      border-radius: 15px; padding: 13px 16px;
+      font-family: var(--font-body); font-size: 0.98rem; line-height: 1.5;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      display: flex; align-items: flex-start; gap: 12px;
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      box-shadow: inset 0 0 0 1px var(--hairline-strong);
+      transform: translateX(3px);
+    }
+    .option-letter {
+      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+      background: var(--surface-3); color: var(--gold);
+      font-family: var(--font-serif); font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .option-btn.selected {
+      background: rgba(197,155,39,0.18);
+      box-shadow: inset 0 0 0 1.5px var(--gold);
+    }
+    .option-btn.correct {
+      background: var(--jade-soft);
+      box-shadow: inset 0 0 0 1.5px var(--jade);
+    }
+    .option-btn.correct .option-letter { background: var(--jade); color: #fff; }
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      box-shadow: inset 0 0 0 1.5px var(--danger);
+    }
+    .option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
+    .option-btn.eliminated { opacity: 0.3; text-decoration: line-through; pointer-events: none; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 18px; border-radius: 18px; padding: 18px;
+      background: var(--surface-3);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      animation: fadeUp 0.28s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .feedback-box.is-correct { box-shadow: inset 0 0 0 1px var(--jade); }
+    .feedback-box.is-wrong { box-shadow: inset 0 0 0 1px var(--danger); }
+    .tip-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(197, 155, 39, 0.11);
+      box-shadow: inset 3px 0 0 var(--gold);
+      font-size: 0.92rem;
+    }
+    .distractor-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.9rem; color: var(--text-secondary); }
+    .distractor-list li { margin-bottom: 5px; }
+
+    /* Hint Banner */
+    .hint-box {
+      margin: 12px 0; padding: 11px 14px; border-radius: 12px;
+      background: rgba(230, 201, 115, 0.12);
+      box-shadow: inset 0 0 0 1px var(--hairline-strong);
+      font-size: 0.92rem; color: var(--gold);
+    }
+
+    /* Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0,0,0,0.58); backdrop-filter: blur(4px);
+      display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(390px, 92vw); height: 100%; overflow-y: auto;
+      background: var(--bg-mid); padding: 20px;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .nav-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    .nav-num {
+      border: 0; border-radius: 10px; padding: 10px 4px; cursor: pointer;
+      background: var(--surface-2); color: var(--text-secondary);
+      font-weight: 600; font-family: var(--font-body); position: relative;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .nav-num.current { box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold); }
+    .nav-num.answered { background: rgba(197,155,39,0.2); color: var(--text-primary); }
+    .nav-num.correct { background: var(--jade-soft); color: var(--jade); box-shadow: inset 0 0 0 1px var(--jade); }
+    .nav-num.wrong { background: var(--danger-soft); color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+    .nav-num.bookmarked::after {
+      content: "★"; position: absolute; top: 1px; right: 4px;
+      font-size: 0.65rem; color: var(--gold);
+    }
+
+    /* Royal Certificate */
+    .cert-wrapper {
+      position: relative;
+      background: var(--cert-bg);
+      color: var(--cert-text);
+      border-radius: 22px; padding: 34px 26px; text-align: center;
+      box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline-strong);
+      overflow: hidden;
+    }
+    .cert-inner-frame {
+      position: relative; z-index: 2;
+      padding: 22px 16px; border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgba(197,155,39,0.35);
+    }
+    .cert-name-input {
+      background: transparent; border: 0;
+      border-bottom: 1.5px dashed var(--gold);
+      color: var(--gold); font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700;
+      text-align: center; width: min(440px, 100%); outline: none;
+      padding: 4px 10px;
+    }
+    .cert-rank {
+      font-family: var(--font-serif); font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+      font-weight: 700; color: var(--crimson); margin: 8px 0;
+    }
+    html[data-theme="dark"] .cert-rank { color: #F2B56B; }
+    .cert-stats {
+      display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+      margin: 18px 0 8px;
+    }
+    .cert-stat {
+      padding: 8px 16px; border-radius: 12px;
+      background: rgba(197,155,39,0.1);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+
+    /* Bar chart */
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+    /* 3D Flip Flashcards */
+    .flash-stage { perspective: 1200px; max-width: 600px; margin: 16px auto; }
+    .flash-card {
+      position: relative; width: 100%; min-height: 290px;
+      transform-style: preserve-3d; transition: transform 0.62s cubic-bezier(.22,.68,.3,1);
+      cursor: pointer;
+    }
+    .flash-card.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface-1); border-radius: 22px; padding: 28px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline-strong);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 12px;
+    }
+    .flash-back { transform: rotateY(180deg); background: var(--surface-3); }
+
+    /* Cheat Sheet Tables */
+    .royal-table {
+      width: 100%; border-collapse: collapse; font-size: 0.9rem;
+    }
+    .royal-table th, .royal-table td {
+      padding: 10px 12px; text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .royal-table th {
+      color: var(--gold); font-family: var(--font-serif); font-weight: 600;
+      background: rgba(197,155,39,0.08);
+    }
+    .search-input {
+      width: 100%; border: 0; outline: none; font-family: var(--font-body); font-size: 0.95rem;
+      background: var(--surface-2); color: var(--text-primary);
+      padding: 12px 16px; border-radius: 14px;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .search-input:focus { box-shadow: inset 0 0 0 1.5px var(--gold); }
+
+    /* Achievement Badge Grid */
+    .ach-card {
+      border-radius: 16px; padding: 16px; text-align: center;
+      background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline);
+      transition: all 0.25s ease;
+    }
+    .ach-card.locked { opacity: 0.45; filter: grayscale(0.8); }
+    .ach-card.unlocked {
+      background: linear-gradient(145deg, rgba(197,155,39,0.18), rgba(122,28,28,0.14));
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+
+    /* Custom Modal (No alert/confirm!) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0,0,0,0.62); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(440px, 100%); background: var(--bg-mid);
+      border-radius: 20px; padding: 24px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline-strong);
+      text-align: center;
+    }
+
+    /* View Visibility */
+    .view-section { display: none; animation: fadeUp 0.28s ease; }
+    .view-section.active { display: block; }
+
+    /* Utilities */
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .flex-wrap { flex-wrap: wrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 18px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 18px; }
+    .text-sm { font-size: 0.86rem; }
+    .text-xs { font-size: 0.76rem; }
+    .text-center { text-align: center; }
+
+    /* Print Styles for Royal Certificate */
+    @media print {
+      body { background: #FFFDF8 !important; color: #2B1B15 !important; }
+      body::before, #ambientCanvas, #confettiCanvas, .top-dock, .no-print { display: none !important; }
+      .main-container { padding: 0 !important; max-width: 100% !important; }
+      .cert-wrapper {
+        background: #FFFDF8 !important; color: #2B1B15 !important;
+        box-shadow: none !important; border: 2px solid #9E7312 !important;
+        page-break-inside: avoid;
+      }
+      .cert-name-input { color: #7A1C1C !important; border-bottom: 1px solid #9E7312 !important; }
+      .cert-rank { color: #7A1C1C !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Sticky Glass Navigation Dock -->
+    <header class="top-dock no-print">
+      <div class="dock-inner">
+        <div class="brand-mini" onclick="switchTab('exam-hub')" role="button" tabindex="0" aria-label="กลับหน้าหลักสำนักสอบหลวง">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#7A1C1C" stroke="#E6C973" stroke-width="2.5"/>
+            <path d="M32 14C26 24 22 30 22 36C22 41.5 26.5 46 32 46C37.5 46 42 41.5 42 36C42 30 38 24 32 14Z" fill="#E6C973" opacity="0.92"/>
+            <path d="M32 22C28 28 27 32 27 36C27 39 29.2 41.5 32 41.5C34.8 41.5 37 39 37 36C37 32 36 28 32 22Z" fill="#7A1C1C"/>
+            <circle cx="32" cy="34" r="3" fill="#FFF2CC"/>
+          </svg>
+          <div>
+            <div class="brand-mini-title">สำนักสอบหลวง</div>
+            <div class="brand-mini-sub">สังคมศึกษา ม.4 • ๖ หมวด ๖๐ ข้อ</div>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="เมนูหลัก">
+          <button class="nav-tab active" data-tab="exam-hub" onclick="switchTab('exam-hub')">⚔️ ลงสนามสอบ</button>
+          <button class="nav-tab" data-tab="notes" onclick="switchTab('notes')">📜 คัมภีร์ช็อตโน้ต</button>
+          <button class="nav-tab" data-tab="flashcards" onclick="switchTab('flashcards')">🃏 บัตรคำใบลาน</button>
+          <button class="nav-tab" data-tab="archive" onclick="switchTab('archive')">🔖 คลังข้อพลาด & คั่นหน้า</button>
+          <button class="nav-tab" data-tab="history" onclick="switchTab('history')">👑 เกียรติประวัติ</button>
+        </nav>
+
+        <div class="dock-actions">
+          <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="เปิด/ปิดเสียงขิมและฆ้อง" aria-label="เปิดปิดเสียง">🔔</button>
+          <button class="icon-btn" id="motionToggleBtn" onclick="toggleMotion()" title="เปิด/ปิดละอองทองคำเปลว" aria-label="เปิดปิดแอนิเมชัน">✨</button>
+          <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="สลับโหมดราตรีลายรดน้ำ / ทิวาสมุดข่อย" aria-label="สลับธีม">☀️</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ==================== VIEW 1: EXAM SETUP HUB ==================== -->
+      <section id="view-exam-hub" class="view-section active">
+        <div class="hero">
+          <svg class="hero-seal" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#7A1C1C"/>
+            <circle cx="50" cy="50" r="41" stroke="#E6C973" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="50" cy="50" r="35" stroke="#E6C973" stroke-width="1.2"/>
+            <path d="M50 18C42 32 34 42 34 54C34 63 41 70 50 70C59 70 66 63 66 54C66 42 58 32 50 18Z" fill="#E6C973"/>
+            <path d="M50 28C45 37 40 44 40 53C40 59 44.5 64 50 64C55.5 64 60 59 60 53C60 44 55 37 50 28Z" fill="#7A1C1C"/>
+            <path d="M24 55C30 48 38 48 42 58C35 61 28 60 24 55Z" fill="#E6C973" opacity="0.88"/>
+            <path d="M76 55C70 48 62 48 58 58C65 61 72 60 76 55Z" fill="#E6C973" opacity="0.88"/>
+            <circle cx="50" cy="49" r="5" fill="#FFF3CF"/>
+          </svg>
+          <h1 class="hero-title">สำนักสอบหลวง</h1>
+          <p class="hero-sub">ฉบับออเจ้าเตรียมสอบปลายภาค วิชาสังคมศึกษา ม.4 • สมุดข่อยความรู้คู่สนามประลองปัญญา</p>
+          <div class="thai-divider" aria-hidden="true">
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="var(--gold)"><path d="M13 0L16 6L26 8L16 10L13 16L10 10L0 8L10 6L13 0Z"/></svg>
+          </div>
+        </div>
+
+        <!-- Personal Stats Strip -->
+        <div class="stat-strip" id="hubStats"></div>
+
+        <!-- Setup Card -->
+        <div class="surface-card">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div>
+              <h2 class="font-serif" style="margin:0; font-size:1.3rem;">ตั้งค่ารอบการลงสนามสอบ</h2>
+              <p class="text-sm text-muted" style="margin:2px 0 0;">เลือกจำนวนข้อสอบ (30–60 ข้อ) หมวดหมู่ และโหมดที่ออเจ้าปรารถนา</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-ghost btn-sm" onclick="selectAllCategories()">เลือกครบ 6 หมวด</button>
+              <button class="btn btn-ghost btn-sm" onclick="clearCategories()">ล้างเลือก</button>
+            </div>
+          </div>
+
+          <!-- Category Selection -->
+          <div class="cat-grid mb-4" id="categoryGrid"></div>
+
+          <!-- Question Count Slider -->
+          <div class="surface-soft mb-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <div>
+                <strong class="font-serif">จำนวนข้อสอบรอบนี้:</strong>
+                <span class="text-gold font-serif" style="font-size:1.35rem; font-weight:700; margin-left:6px;" id="qCountDisplay">40</span>
+                <span class="text-muted text-sm">ข้อ</span>
+              </div>
+              <div class="quick-pills" id="qCountPills">
+                <button class="pill-btn" data-count="30" onclick="setQuestionCount(30)">30 ข้อ</button>
+                <button class="pill-btn active" data-count="40" onclick="setQuestionCount(40)">40 ข้อ</button>
+                <button class="pill-btn" data-count="50" onclick="setQuestionCount(50)">50 ข้อ</button>
+                <button class="pill-btn" data-count="60" onclick="setQuestionCount(60)">60 ข้อ</button>
+              </div>
+            </div>
+            <input type="range" class="royal-slider" id="qCountSlider" min="30" max="60" value="40" oninput="setQuestionCount(Number(this.value))" />
+            <div class="text-xs text-muted mt-2" id="qCountHint">ระบบจะสุ่มกระจายสมดุลครบทุกหมวดที่เปิดใช้งาน</div>
+          </div>
+
+          <!-- Exam Mode Selection -->
+          <h3 class="font-serif mb-2" style="font-size:1.05rem;">เลือกโหมดการสอบ</h3>
+          <div class="grid-3 mb-4" id="modeGrid">
+            <button class="mode-card selected" data-mode="timed" onclick="setMode('timed')">
+              <div class="mode-title">⏳ โหมดจับเวลา (สอบจริง)</div>
+              <div class="text-sm text-muted">ฝึกคุมเวลาเหมือนห้องสอบจริง หมดเวลาส่งให้อัตโนมัติ</div>
+            </button>
+            <button class="mode-card" data-mode="practice" onclick="setMode('practice')">
+              <div class="mode-title">🌿 โหมดฝึกซ้อม (สบายใจ)</div>
+              <div class="text-sm text-muted">ไม่จับเวลา ตอบปุ๊บเฉลยปั๊บ พร้อมเหตุผลทุกตัวเลือกและช็อตโน้ต</div>
+            </button>
+            <button class="mode-card" data-mode="survival" onclick="setMode('survival')">
+              <div class="mode-title">🪷 ประลองปัญญา (3 ดอกบัว)</div>
+              <div class="text-sm text-muted">พลาดเสียบัว 1 ดอก ตอบถูกต่อเนื่องรับ Combo คูณคะแนน!</div>
+            </button>
+          </div>
+
+          <!-- Mode Specific Settings -->
+          <div id="timedSettings" class="surface-soft mb-4">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <div class="font-serif" style="font-weight:600;">ตั้งเวลาสอบ</div>
+                <div class="text-xs text-muted">เลือกเวลาหรือให้ระบบคำนวณข้อละ 45 วินาที</div>
+              </div>
+              <div class="quick-pills" id="timerPills">
+                <button class="pill-btn" data-min="15" onclick="setTimerMin(15)">15 นาที</button>
+                <button class="pill-btn" data-min="20" onclick="setTimerMin(20)">20 นาที</button>
+                <button class="pill-btn active" data-min="30" onclick="setTimerMin(30)">30 นาที</button>
+                <button class="pill-btn" data-min="45" onclick="setTimerMin(45)">45 นาที</button>
+                <button class="pill-btn" data-min="60" onclick="setTimerMin(60)">60 นาที</button>
+                <button class="pill-btn" data-min="0" onclick="setTimerMin(0)">อัตโนมัติ (45วิ/ข้อ)</button>
+              </div>
+            </div>
+            <div class="switch-row mt-3">
+              <div>
+                <div class="text-sm" style="font-weight:600;">เฉลยรวบยอดเมื่อส่งข้อสอบ</div>
+                <div class="text-xs text-muted">ปิดหากต้องการดูเฉลยทันทีหลังตอบแต่ละข้อ</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="batchRevealToggle" checked /><span class="toggle-track"></span></label>
+            </div>
+          </div>
+
+          <!-- General Switches -->
+          <div class="grid-2 mb-4">
+            <div class="surface-soft">
+              <div class="switch-row">
+                <div>
+                  <div class="text-sm" style="font-weight:600;">🔀 สลับลำดับตัวเลือก ก/ข/ค/ง</div>
+                  <div class="text-xs text-muted">ฝึกความเข้าใจจริง ไม่จำตำแหน่งช้อยส์</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="shuffleOptionsToggle" checked /><span class="toggle-track"></span></label>
+              </div>
+            </div>
+            <div class="surface-soft">
+              <div class="switch-row">
+                <div>
+                  <div class="text-sm" style="font-weight:600;">🔔 เสียงขิมและฆ้องไทย</div>
+                  <div class="text-xs text-muted">เสียงสังเคราะห์ Web Audio API ไร้อินเทอร์เน็ต</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="examSoundToggle" checked onchange="syncSoundFromToggle(this.checked)" /><span class="toggle-track"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="text-sm text-muted">💡 คีย์บอร์ดลัดในห้องสอบ: กด <strong>1–4</strong> เลือกคำตอบ • <strong>Enter/→</strong> ถัดไป • <strong>H</strong> คำใบ้ • <strong>B</strong> คั่นหน้า</div>
+            <button class="btn btn-primary" style="padding:14px 30px; font-size:1.05rem;" onclick="startExam()">⚔️ เริ่มลงสนามสอบเลยเจ้าค่ะ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: EXAM ROOM ==================== -->
+      <section id="view-exam-room" class="view-section">
+        <div class="exam-topbar">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="badge" id="examCounterBadge">ข้อ 1 / 40</span>
+            <span class="badge" id="examCatBadge">หมวดหมู่</span>
+            <span class="badge" id="examDiffBadge">ง่าย</span>
+            <span class="badge badge-timer" id="examTimerBadge" style="display:none;">⏱ 30:00</span>
+            <span class="badge badge-streak" id="examStreakBadge" style="display:none;">🔥 ต่อเนื่อง 0</span>
+            <span class="badge" id="examLivesBadge" style="display:none;">🪷🪷🪷</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="btn btn-ghost btn-sm" id="bookmarkBtn" onclick="toggleCurrentBookmark()">☆ คั่นหน้า</button>
+            <button class="btn btn-ghost btn-sm" onclick="openNavDrawer()">🗺 ผังข้อสอบ</button>
+            <button class="btn btn-ghost btn-sm" id="peekNoteBtn" onclick="switchTab('notes')" style="display:none;">📜 คัมภีร์</button>
+            <button class="btn btn-ghost btn-sm" onclick="confirmExitExam()">ออก</button>
+          </div>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill" id="examProgressFill"></div></div>
+
+        <div class="surface-card">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs text-muted" id="examModeLabel">โหมดจับเวลา</span>
+            <div class="flex gap-2">
+              <button class="btn btn-ghost btn-sm" id="hintBtn" onclick="revealHint()">💡 ส่องตะเกียงคำใบ้</button>
+              <button class="btn btn-ghost btn-sm" id="fiftyBtn" onclick="useFiftyFifty()">✨ ตัดช้อยส์หลอก (3)</button>
+            </div>
+          </div>
+
+          <div class="question-text" id="examQuestionText">กำลังโหลดคำถาม...</div>
+
+          <div class="hint-box" id="examHintBox" style="display:none;"></div>
+
+          <div class="options-list" id="examOptionsList"></div>
+
+          <div id="examFeedbackContainer"></div>
+
+          <div class="flex items-center justify-between flex-wrap gap-2 mt-4">
+            <button class="btn btn-ghost" id="prevBtn" onclick="goQuestion(-1)">← ข้อก่อนหน้า</button>
+            <div class="flex gap-2">
+              <button class="btn btn-gold" id="submitExamBtn" onclick="confirmSubmitExam()" style="display:none;">📜 ส่งข้อสอบทั้งหมด</button>
+              <button class="btn btn-primary" id="nextBtn" onclick="goQuestion(1)">ข้อถัดไป →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: RESULTS & CERTIFICATE ==================== -->
+      <section id="view-results" class="view-section">
+        <div class="cert-wrapper mb-4" id="certificatePrintArea">
+          <div class="cert-inner-frame">
+            <svg width="64" height="64" viewBox="0 0 100 100" fill="none" style="margin:0 auto 8px;" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="#7A1C1C"/>
+              <circle cx="50" cy="50" r="40" stroke="#E6C973" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M50 20C42 33 35 43 35 54C35 62.5 41.7 69 50 69C58.3 69 65 62.5 65 54C65 43 58 33 50 20Z" fill="#E6C973"/>
+              <circle cx="50" cy="50" r="6" fill="#7A1C1C"/>
+            </svg>
+            <div class="text-xs text-muted" style="letter-spacing:0.14em;">ประกาศนียบัตรเกียรติยศแห่งสำนักสอบหลวง</div>
+            <h2 class="font-display" style="font-size:clamp(1.8rem,4vw,2.6rem); margin:6px 0 4px; color:var(--gold);">ขอพระราชทานรับรองว่า</h2>
+            <div style="margin:8px 0;">
+              <input type="text" class="cert-name-input" id="certNameInput" placeholder="พิมพ์ชื่อออเจ้าที่นี่" oninput="savePlayerName(this.value)" />
+            </div>
+            <div class="text-sm text-muted">ได้ผ่านการทดสอบวิชาสังคมศึกษา ระดับชั้นมัธยมศึกษาปีที่ ๔</div>
+            <div class="cert-rank" id="certRankTitle">ขุนราชปัญญา 🥉</div>
+            <div class="cert-stats" id="certStatsRow"></div>
+            <div class="text-xs text-muted mt-3" id="certDateLine">ออกให้ ณ วันที่ ๒๑ ธันวาคม พ.ศ. ๒๕๖๙</div>
+          </div>
+        </div>
+
+        <div class="flex justify-between flex-wrap gap-2 mb-4 no-print">
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-gold" onclick="window.print()">🖨️ พิมพ์ / บันทึกใบประกาศฯ PDF</button>
+            <button class="btn btn-primary" onclick="retrySameSetup()">🔄 สอบใหม่อีกรอบ</button>
+            <button class="btn btn-ghost" id="retryWrongRoundBtn" onclick="practiceWrongFromLastRound()">🎯 ฝึกเฉพาะข้อที่พลาดรอบนี้</button>
+          </div>
+          <button class="btn btn-ghost" onclick="switchTab('exam-hub')">กลับหน้าแรก</button>
+        </div>
+
+        <!-- Analytics: SVG Hexagonal Radar + Bar Breakdown -->
+        <div class="grid-2 mb-4 no-print">
+          <div class="surface-card text-center">
+            <h3 class="font-serif mb-2" style="margin-top:0;">ดาวหกแฉกวิเคราะห์ปัญญา (6 หมวด)</h3>
+            <div id="radarChartContainer"></div>
+          </div>
+          <div class="surface-card">
+            <h3 class="font-serif mb-3" style="margin-top:0;">วิเคราะห์จุดแข็ง & จุดที่ควรเร่งทบทวน</h3>
+            <div id="barChartContainer"></div>
+            <div class="tip-box mt-3" id="weakAdviceBox"></div>
+          </div>
+        </div>
+
+        <!-- Detailed Review -->
+        <div class="surface-card no-print">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <h3 class="font-serif" style="margin:0;">ทบทวนข้อสอบรอบนี้</h3>
+            <div class="quick-pills" id="reviewFilterPills">
+              <button class="pill-btn active" onclick="renderResultReview('all', this)">ทั้งหมด</button>
+              <button class="pill-btn" onclick="renderResultReview('wrong', this)">เฉพาะข้อที่ผิด</button>
+              <button class="pill-btn" onclick="renderResultReview('correct', this)">เฉพาะข้อที่ถูก</button>
+              <button class="pill-btn" onclick="renderResultReview('bookmarked', this)">ที่คั่นหน้า</button>
+            </div>
+          </div>
+          <div id="resultReviewList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: CHEAT SHEET NOTES ==================== -->
+      <section id="view-notes" class="view-section">
+        <div class="surface-card mb-4">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+            <div>
+              <h2 class="font-display text-gold" style="margin:0; font-size:2rem;">คัมภีร์ช็อตโน้ตสมุดข่อย</h2>
+              <p class="text-sm text-muted" style="margin:0;">สรุปครบทั้ง 6 หมวด คีย์เวิร์ดชี้จุดออกสอบจริง พิมพ์ค้นหาได้เลยเจ้าค่ะ</p>
+            </div>
+            <div style="width:min(320px,100%);">
+              <input type="search" class="search-input" id="noteSearchInput" placeholder="🔍 ค้นหา เช่น ยักยอก, 15%, ธ.ค., กังฟู..." oninput="filterNotes(this.value)" />
+            </div>
+          </div>
+        </div>
+        <div id="notesContainer" class="grid-2"></div>
+      </section>
+
+      <!-- ==================== VIEW 5: 3D FLASHCARDS ==================== -->
+      <section id="view-flashcards" class="view-section">
+        <div class="surface-card">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div>
+              <h2 class="font-display text-gold" style="margin:0; font-size:2rem;">บัตรคำใบลาน 3D</h2>
+              <p class="text-sm text-muted" style="margin:0;">คลิกที่บัตรหรือกด Space เพื่อพลิกหน้า-หลัง • ลูกศรซ้าย/ขวาเปลี่ยนใบ</p>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <select class="search-input" id="flashCatFilter" style="width:auto; padding:8px 12px;" onchange="filterFlashcards()">
+                <option value="all">ครบทุกหมวด (30 ใบ)</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" onclick="shuffleFlashcards()">🔀 สับไพ่</button>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="flashProgressFill"></div></div>
+          <div class="text-center text-sm text-muted mb-2" id="flashCounterText">ใบที่ 1 / 30 • จำแม่นแล้ว 0 ใบ</div>
+
+          <div class="flash-stage">
+            <div class="flash-card" id="flashCardEl" onclick="flipFlashcard()">
+              <div class="flash-face">
+                <span class="badge" id="flashCatBadge">หมวดหมู่</span>
+                <div class="font-serif" style="font-size:1.35rem; font-weight:700;" id="flashFrontText">คำถาม</div>
+                <div class="text-xs text-muted">แตะเพื่อดูคำตอบ</div>
+              </div>
+              <div class="flash-face flash-back">
+                <span class="badge" style="color:var(--gold);">คำตอบ / จุดจำ</span>
+                <div class="font-serif" style="font-size:1.18rem; line-height:1.6;" id="flashBackText">คำตอบ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 flex-wrap mt-4">
+            <button class="btn btn-ghost" onclick="moveFlashcard(-1)">← ใบก่อน</button>
+            <button class="btn btn-ghost" onclick="markFlashcard(false)">↺ ขอทวนซ้ำ</button>
+            <button class="btn btn-gold" onclick="markFlashcard(true)">✓ จำแม่นแล้ว</button>
+            <button class="btn btn-ghost" onclick="moveFlashcard(1)">ใบถัดไป →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: WRONG & BOOKMARKED ARCHIVE ==================== -->
+      <section id="view-archive" class="view-section">
+        <div class="surface-card">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <h2 class="font-display text-gold" style="margin:0; font-size:2rem;">คลังข้อพลาด & คั่นหน้า</h2>
+            <div class="quick-pills">
+              <button class="pill-btn active" id="archTabWrong" onclick="setArchiveTab('wrong')">ข้อที่เคยตอบผิด</button>
+              <button class="pill-btn" id="archTabBookmark" onclick="setArchiveTab('bookmarked')">ข้อที่คั่นหน้า</button>
+            </div>
+          </div>
+          <div class="flex justify-between items-center flex-wrap gap-2 mb-3">
+            <div class="text-sm text-muted" id="archiveCountText">0 ข้อ</div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary btn-sm" id="practiceArchiveBtn" onclick="startArchivePractice()">🎯 เริ่มฝึกเฉพาะข้อชุดนี้</button>
+              <button class="btn btn-ghost btn-sm" onclick="confirmClearArchive()">ล้างรายการชุดนี้</button>
+            </div>
+          </div>
+          <div id="archiveList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 7: HISTORY & ACHIEVEMENTS ==================== -->
+      <section id="view-history" class="view-section">
+        <div class="surface-card mb-4">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div>
+              <h2 class="font-display text-gold" style="margin:0; font-size:2rem;">ทำเนียบยศขุนนาง & เกียรติประวัติ</h2>
+              <p class="text-sm text-muted" style="margin:0;">ปลดล็อกเหรียญตราตามคะแนนร้อยละสูงสุดที่ออเจ้าทำได้</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="confirmResetAllStats()">ล้างสถิติทั้งหมด</button>
+          </div>
+          <div class="grid-3" id="achievementsGrid"></div>
+        </div>
+
+        <div class="surface-card">
+          <h3 class="font-serif mb-3" style="margin-top:0;">ประวัติการลงสนามสอบ 15 ครั้งล่าสุด</h3>
+          <div style="overflow-x:auto;">
+            <table class="royal-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>วันที่</th>
+                  <th>โหมด</th>
+                  <th>จำนวนข้อ</th>
+                  <th>คะแนน</th>
+                  <th>ร้อยละ</th>
+                  <th>ยศที่ได้รับ</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-over Question Navigator Drawer -->
+  <div class="drawer-backdrop" id="navDrawer" onclick="if(event.target===this) closeNavDrawer()">
+    <div class="drawer-panel">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif" style="margin:0;">ผังนำทางข้อสอบ</h3>
+        <button class="icon-btn" onclick="closeNavDrawer()">✕</button>
+      </div>
+      <div class="flex gap-2 flex-wrap text-xs text-muted">
+        <span>⬜ ยังไม่ตอบ</span><span>🟨 ตอบแล้ว</span><span>🟩 ถูก</span><span>🟥 ผิด</span><span>★ คั่นหน้า</span>
+      </div>
+      <div class="nav-grid" id="drawerNavGrid"></div>
+      <button class="btn btn-gold mt-3" onclick="closeNavDrawer(); confirmSubmitExam();">📜 ส่งข้อสอบทั้งหมดเลย</button>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (Zero browser alert/confirm) -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-box">
+      <h3 class="font-serif text-gold" style="margin-top:0;" id="modalTitle">ยืนยัน</h3>
+      <p class="text-sm text-muted" id="modalBody"></p>
+      <div class="flex justify-center gap-2 mt-4">
+        <button class="btn btn-ghost" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn btn-primary" id="modalConfirmBtn">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CATEGORIES, RANKS & FULL 60-QUESTION BANK
+       ===================================================================== */
+    const CATEGORIES = [
+      { id: 'A', name: 'ความสัมพันธ์ทางสังคมและสถานภาพ', short: 'ความสัมพันธ์ & สถานภาพ', color: '#3B6E8C', icon: '🤝' },
+      { id: 'B', name: 'สถาบันทางสังคม', short: 'สถาบันทางสังคม', color: '#2D6A4F', icon: '🏛️' },
+      { id: 'C', name: 'บรรทัดฐาน วัฒนธรรม และจารีต', short: 'บรรทัดฐาน & วัฒนธรรม', color: '#B8860B', icon: '🎭' },
+      { id: 'D', name: 'สิทธิมนุษยชน', short: 'สิทธิมนุษยชน', color: '#6B4275', icon: '🕊️' },
+      { id: 'E', name: 'กฎหมายแพ่งและทั่วไป', short: 'กฎหมายแพ่ง & ทั่วไป', color: '#8B2626', icon: '⚖️' },
+      { id: 'F', name: 'กฎหมายอาญาและทรัพย์สิน', short: 'กฎหมายอาญา & ทรัพย์สิน', color: '#8A4B2A', icon: '🛡️' },
+    ];
+
+    const RANKS = [
+      { min: 90, title: 'เจ้าพระยาเลิศปราชญ์แห่งสำนักหลวง', badge: '👑', desc: 'คะแนน 90–100%' },
+      { min: 80, title: 'พระยาอัจฉริยบัณฑิต', badge: '🥇', desc: 'คะแนน 80–89%' },
+      { min: 70, title: 'หลวงธรรมาภิวัฒน์', badge: '🥈', desc: 'คะแนน 70–79%' },
+      { min: 60, title: 'ขุนราชปัญญา', badge: '🥉', desc: 'คะแนน 60–69%' },
+      { min: 45, title: 'หมื่นศรีสรรพวิทยา', badge: '📜', desc: 'คะแนน 45–59%' },
+      { min: 0,  title: 'นักเรียนหลวงฝึกหัด', badge: '🌱', desc: 'คะแนน 0–44%' },
+    ];
+
+    const PRAISE_LINES = [
+      'คุณพี่ปลื้มใจนัก! ออเจ้าแม่นยำยิ่ง!',
+      'ยอดเยี่ยมกระเทียมดองหนาออเจ้า!',
+      'ปัญญาเฉียบแหลมดุจมีดโกนอาบน้ำผึ้ง!',
+      'สำนักสอบหลวงขอปรบมือให้กึกก้อง!',
+      'ออเจ้าเก่งกาจหาตัวจับยากยิ่งนัก!'
+    ];
+    const ENCOURAGE_LINES = [
+      'พลาดไปนิดหนาออเจ้า ลองอ่านคำอธิบายแล้วจำให้มั่นเถิด',
+      'ไม่เป็นไรเจ้าค่ะ คนเก่งก็เคยพลาด ขอเพียงทบทวนก็จำได้แม่น',
+      'สะดุดนิดเดียวหนา มาดูทริคจำตรงนี้แล้วรอบหน้าไม่พลาดแน่!'
+    ];
+
+    // Helper to keep question definitions crisp while preserving all exact fields
+    const Q = (id, category, difficulty, question, correct, w1, w2, w3, tip, hint) => ({
+      id, category, difficulty, question, tip, hint,
+      options: [
+        { text: correct[0], reason: correct[1], isCorrect: true },
+        { text: w1[0], reason: w1[1], isCorrect: false },
+        { text: w2[0], reason: w2[1], isCorrect: false },
+        { text: w3[0], reason: w3[1], isCorrect: false },
+      ]
+    });
+
+    const QUESTION_BANK = [
+      // === หมวด A: ความสัมพันธ์ทางสังคมและสถานภาพ (10 ข้อ) ===
+      Q(1,'A','ง่าย','เหตุการณ์ใดต่อไปนี้จัดเป็นความสัมพันธ์ทางสังคมแบบปฐมภูมิทั้งหมด',
+        ['การพูดคุยปรึกษาปัญหาชีวิตกับเพื่อนสนิทและญาติพี่น้อง','ความสัมพันธ์แบบปฐมภูมิเน้นความใกล้ชิดสนิทสนมและไม่เป็นทางการ เช่น เพื่อนสนิท พ่อแม่ และเครือญาติ'],
+        ['การประชุมวางแผนงานประจำปีกับเพื่อนร่วมงานในบริษัท','เพื่อนร่วมงานและการประชุมมีเป้าหมายหน้าที่เฉพาะ จัดเป็นแบบทุติยภูมิ'],
+        ['การติดต่อขอใบรับรองเอกสารกับข้าราชการประจำสำนักงานเขต','ความสัมพันธ์กับเจ้าหน้าที่รัฐเป็นทางการตามบทบาทหน้าที่ จึงเป็นทุติยภูมิ'],
+        ['การลงนามทำสัญญาซื้อขายสินค้ากับตัวแทนฝ่ายขายของร้านค้า','ยึดผลประโยชน์และหน้าที่เป็นหลัก จัดเป็นทุติยภูมิ'],
+        'ปฐมภูมิ = \'ใกล้ชิดสนิทใจ\' (พ่อแม่ พี่น้อง ญาติ เพื่อนสนิท) | ทุติยภูมิ = \'หน้าที่การงาน\'',
+        'มองหาคู่ที่มีทั้งคำว่า "เพื่อนสนิท" และ "ญาติพี่น้อง"'),
+      Q(2,'A','ง่าย','ข้อใดอธิบายความแตกต่างระหว่างกลุ่มปฐมภูมิกับกลุ่มทุติยภูมิได้ถูกต้องที่สุด',
+        ['กลุ่มปฐมภูมิเน้นความสนิทสนมส่วนตัว ส่วนกลุ่มทุติยภูมิเน้นบทบาทหน้าที่และเป้าหมายเฉพาะ','กลุ่มปฐมภูมิผูกพันทางอารมณ์ไม่เป็นทางการ ส่วนทุติยภูมิมีระเบียบและเป้าหมายชัดเจน'],
+        ['กลุ่มปฐมภูมิเกิดขึ้นเฉพาะในวัยทำงาน ส่วนกลุ่มทุติยภูมิเกิดขึ้นตั้งแต่แรกเกิดในครอบครัว','สลับกัน ความสัมพันธ์ในครอบครัวตั้งแต่แรกเกิดคือปฐมภูมิ'],
+        ['กลุ่มปฐมภูมิมีกฎระเบียบที่เป็นทางการมาก ส่วนกลุ่มทุติยภูมิเน้นความผูกพันฉันญาติมิตร','สลับกัน ทุติยภูมิต่างหากที่เป็นทางการ'],
+        ['กลุ่มปฐมภูมิพบได้ในสังคมขนาดใหญ่เท่านั้น ส่วนกลุ่มทุติยภูมิพบได้เฉพาะในครอบครัวขนาดเล็ก','กลุ่มปฐมภูมิพบในกลุ่มเล็กอย่างครอบครัว ทุติยภูมิพบในองค์กรกว้างใหญ่'],
+        'ปฐม = แรกเกิด/ครอบครัว (สนิท) | ทุติย = ภายหลัง/สังคมกว้าง (หน้าที่)',
+        'คำว่า ปฐม แปลว่า แรก/ใกล้ชิด'),
+      Q(3,'A','ง่าย','บุคคลในข้อใดมีสถานภาพที่ได้มาโดยกำเนิดทั้งหมด',
+        ['การเป็นบุตรชายคนโตของครอบครัวและการมีเพศกำเนิดเป็นชาย','ความเป็นพ่อ แม่ ลูก ปู่ ย่า และเพศกำเนิด ติดตัวมาแต่เกิดโดยไม่ต้องแสวงหา'],
+        ['การเป็นนักเรียนชั้นมัธยมศึกษาปีที่สี่และการเป็นบุตรสาวคนเล็ก','นักเรียนเป็นสถานภาพที่ได้มาภายหลัง'],
+        ['การเป็นครูประจำชั้นและตำแหน่งข้าราชการครูในโรงเรียนรัฐบาล','ครูและข้าราชการได้มาภายหลังจากการเรียนและสอบบรรจุ'],
+        ['การเป็นปู่ของหลานชายและการเป็นพนักงานฝ่ายบัญชีในองค์กร','พนักงานบัญชีได้มาภายหลัง'],
+        'โดยกำเนิด = เลือกไม่ได้ ติดตัวมาแต่เกิด (พ่อ แม่ ลูก ปู่ ย่า เพศ)',
+        'ตัดช้อยส์ที่มีอาชีพหรือคำว่า "นักเรียน" ออก'),
+      Q(4,'A','ง่าย','สถานภาพในข้อใดจัดเป็นสถานภาพที่ได้มาภายหลังหรือสถานภาพสัมฤทธิ์',
+        ['การสอบบรรจุเข้ารับราชการและดำรงตำแหน่งหัวหน้าฝ่ายบริหารงาน','สถานภาพที่เกิดจากการศึกษา ความสามารถ หรือการแข่งขัน เช่น ครู นักเรียน ข้าราชการ'],
+        ['การเกิดมาเป็นญาติสายตรงและเป็นหลานของปู่ย่าตายายในตระกูล','ความสัมพันธ์ทางสายเลือดได้มาโดยกำเนิด'],
+        ['การมีเพศกำเนิดเป็นหญิงและการเป็นพี่สาวคนโตของน้องชายสองคน','เพศและลำดับพี่น้องเป็นสถานภาพโดยกำเนิด'],
+        ['การเป็นบุตรโดยชอบธรรมของบิดามารดาตามสายเลือดตั้งแต่แรกเกิด','ความเป็นบุตรโดยสายเลือดได้มาโดยกำเนิด'],
+        'ได้มาภายหลัง = ต้องลงแรงหรือเรียนหนังสือจึงจะได้มา',
+        'มองหาสิ่งที่ต้อง "สอบ" หรือ "แข่งขัน" เพื่อให้ได้มา'),
+      Q(5,'A','ปานกลาง','หากออเจ้าเกิดมีปากเสียงขัดแย้งกับเพื่อนร่วมงานในที่ทำงาน ความสัมพันธ์ดังกล่าวจัดอยู่ในประเภทใด',
+        ['ความสัมพันธ์แบบทุติยภูมิ เพราะเกี่ยวข้องกันตามบทบาทหน้าที่การงาน','เพื่อนร่วมงานเป็นความสัมพันธ์ในองค์กรเพื่อเป้าหมายการทำงาน จึงเป็นแบบทุติยภูมิ'],
+        ['ความสัมพันธ์แบบปฐมภูมิ เพราะต้องพบหน้าพูดคุยกันเป็นประจำทุกวัน','พบกันทุกวันแต่หากไม่ใช่เพื่อนสนิทหรือญาติก็ยังเป็นแบบทุติยภูมิ'],
+        ['ความสัมพันธ์โดยกำเนิด เพราะไม่สามารถเลือกเพื่อนร่วมงานได้เอง','โดยกำเนิดใช้จำแนกสถานภาพทางสายเลือด ไม่ใช่ความสัมพันธ์'],
+        ['ความสัมพันธ์เชิงจารีต เพราะการทะเลาะกันถือเป็นการผิดศีลธรรมอย่างมาก','จารีตเป็นบรรทัดฐาน ไม่ใช่ประเภทความสัมพันธ์'],
+        'ทะเลาะกับเพื่อนสนิท/ญาติ = ปฐมภูมิ | ทะเลาะกับเพื่อนร่วมงาน = ทุติยภูมิ',
+        'แยกให้ออกระหว่าง "เพื่อนสนิท" กับ "เพื่อนร่วมงาน"'),
+      Q(31,'A','ปานกลาง','ข้อใดเป็นตัวอย่างของ "บทบาททางสังคม" ที่สอดคล้องกับสถานภาพการเป็นนักเรียน',
+        ['ตั้งใจศึกษาเล่าเรียน ปฏิบัติตามระเบียบโรงเรียน และเคารพครูอาจารย์','บทบาทคือการปฏิบัติหน้าที่ตามสถานภาพที่ตนดำรงอยู่'],
+        ['การถือกำเนิดในครอบครัวที่มีพี่น้องรวมสามคน','เป็นสถานภาพโดยกำเนิด ไม่ใช่การปฏิบัติบทบาท'],
+        ['การได้รับใบประกาศนียบัตรชนะเลิศการแข่งขันตอบปัญหา','เป็นผลสัมฤทธิ์หรือรางวัลที่ได้รับ ไม่ใช่หน้าที่ตามบทบาทหลัก'],
+        ['การที่โรงเรียนมีกฎระเบียบเรื่องการสวมชุดนักเรียน','กฎระเบียบเป็นบรรทัดฐาน ไม่ใช่ตัวพฤติกรรมบทบาท'],
+        'สถานภาพ = ตำแหน่งที่เราเป็น | บทบาท = หน้าที่ที่เราต้องทำ',
+        'มองหาข้อที่เป็น "การกระทำ/หน้าที่"'),
+      Q(32,'A','ท้าทาย','นายธนพลเป็นทั้งแพทย์เวรและคุณพ่อของลูกน้อย คืนหนึ่งลูกป่วยหนักขณะเขาต้องเข้าเวรช่วยผู้ป่วยฉุกเฉิน สถานการณ์นี้ตรงกับแนวคิดใด',
+        ['ความขัดแย้งทางบทบาท เพราะสองสถานภาพเรียกร้องหน้าที่พร้อมกัน','เกิดขึ้นเมื่อบุคคลมีหลายสถานภาพและบทบาทขัดแย้งกันในเวลาเดียวกัน'],
+        ['การขาดบรรทัดฐานทางสังคม เพราะไม่มีกฎหมายกำหนดวิธีตัดสินใจ','ไม่ใช่ภาวะไร้กฎเกณฑ์ แต่เป็นบทบาทชนกัน'],
+        ['ความสัมพันธ์แบบปฐมภูมิทั้งหมด เพราะเกี่ยวกับชีวิตความเป็นตาย','แพทย์กับผู้ป่วยเป็นแบบทุติยภูมิ ส่วนพ่อกับลูกเป็นปฐมภูมิ'],
+        ['สถานภาพโดยกำเนิด เพราะความเป็นแพทย์ติดตัวมาตลอดชีวิต','ความเป็นแพทย์เป็นสถานภาพสัมฤทธิ์ที่ต้องศึกษาเล่าเรียน'],
+        'สองหน้าที่ชนกันในเวลาเดียว = ความขัดแย้งทางบทบาท (Role Conflict)',
+        'หมอ vs พ่อ ในเวลาเดียวกัน = บทบาทชนกัน'),
+      Q(33,'A','ง่าย','ชายคนหนึ่งซื้อขนมจากร้านสะดวกซื้อและกล่าวขอบคุณพนักงานเก็บเงิน ความสัมพันธ์ระหว่างบุคคลทั้งสองจัดเป็นประเภทใด',
+        ['ความสัมพันธ์แบบทุติยภูมิ เพราะติดต่อกันตามบทบาทผู้ซื้อกับผู้ขาย','ไม่มีความผูกพันส่วนตัว เป็นความสัมพันธ์เพื่อเป้าหมายซื้อขายสินค้า'],
+        ['ความสัมพันธ์แบบปฐมภูมิ เพราะมีการกล่าวคำขอบคุณอย่างเป็นมิตร','การกล่าวขอบคุณเป็นมารยาทหรือวิถีประชา ไม่ทำให้กลายเป็นปฐมภูมิ'],
+        ['ความสัมพันธ์เชิงจารีต เพราะเป็นข้อปฏิบัติที่ฝ่าฝืนไม่ได้เด็ดขาด','เป็นเพียงวิถีประชา ไม่ใช่ความสัมพันธ์เชิงจารีต'],
+        ['สถานภาพสัมฤทธิ์ เพราะทั้งคู่ผ่านการคัดเลือกให้มาพบกัน','คำว่าสถานภาพใช้บอกตำแหน่ง ไม่ใช่รูปแบบความสัมพันธ์'],
+        'เจอคนแปลกหน้าตามร้าน/ธนาคาร/ราชการ = ทุติยภูมิเสมอ',
+        'ผู้ซื้อกับผู้ขายไม่ใช่ญาติหรือเพื่อนสนิท'),
+      Q(34,'A','ปานกลาง','ข้อใดจับคู่ระหว่าง "กลุ่มสังคม" กับ "ตัวอย่าง" ได้ไม่ถูกต้อง',
+        ['กลุ่มปฐมภูมิ — คณะกรรมการบริหารสหกรณ์ออมทรัพย์ของจังหวัด','คณะกรรมการมีกฎระเบียบและเป้าหมายเฉพาะทาง จึงเป็นกลุ่มทุติยภูมิ'],
+        ['กลุ่มทุติยภูมิ — สมาคมนักเรียนเก่าและองค์กรวิชาชีพวิศวกรรม','ถูกต้อง เพราะเป็นองค์กรขนาดใหญ่ที่เน้นเป้าหมายร่วมกัน'],
+        ['กลุ่มปฐมภูมิ — สมาชิกครอบครัวและกลุ่มเพื่อนสนิทสมัยประถม','ถูกต้อง เพราะมีความใกล้ชิดสนิทสนมไม่เป็นทางการ'],
+        ['กลุ่มทุติยภูมิ — พนักงานแผนกบัญชีและการเงินในบริษัทเอกชน','ถูกต้อง เพราะสัมพันธ์กันตามบทบาทหน้าที่การงาน'],
+        'คำถามถามข้อ "ไม่ถูกต้อง" จับคำว่า คณะกรรมการ/บริษัท/สมาคม = ทุติยภูมิ',
+        'อ่านโจทย์ให้ดี ถามข้อที่ "ไม่ถูกต้อง"'),
+      Q(35,'A','ปานกลาง','การมีสัญชาติไทยโดยการเกิดและการมีเพศกำเนิดเป็นหญิง จัดเป็นสถานภาพลักษณะใด',
+        ['สถานภาพโดยกำเนิด เพราะได้รับติดตัวมาตั้งแต่แรกเกิดโดยไม่ต้องแข่งขัน','ไม่ได้เกิดจากความพยายามส่วนตัว แต่สังคมกำหนดให้ตามการเกิด'],
+        ['สถานภาพที่ได้มาภายหลัง เพราะต้องมีการแจ้งเกิดที่สำนักงานเขต','แม้จะไปแจ้งเกิดแต่สิทธิ์สัญชาติเกิดจากสายเลือดตั้งแต่กำเนิด'],
+        ['สถานภาพทางการเมือง เพราะเกี่ยวข้องกับสิทธิการเลือกตั้งในอนาคต','การเลือกตั้งเป็นสิทธิพลเมืองเมื่ออายุครบ 18 ปี'],
+        ['สถานภาพชั่วคราว เพราะสามารถเปลี่ยนแปลงได้ทุกเมื่อตามความต้องการ','สัญชาติโดยกำเนิดและเพศกำเนิดติดตัวมาตั้งแต่เกิด'],
+        'ติดตัวมาแต่แรกเกิดไม่ว่าต้องไปลงทะเบียนหรือไม่ = โดยกำเนิด',
+        'เกิดมาก็ได้เลย ไม่ต้องสอบแข่ง'),
+
+      // === หมวด B: สถาบันทางสังคม (10 ข้อ) ===
+      Q(6,'B','ง่าย','การที่บิดามารดาอบรมสั่งสอนบุตรให้รู้จักความกตัญญูและดูแลความอบอุ่นภายในบ้าน จัดเป็นบทบาทของสถาบันใด',
+        ['สถาบันครอบครัว ซึ่งเป็นรากฐานแรกในการปลูกฝังนิสัยให้แก่สมาชิก','สถาบันครอบครัวมีหน้าที่เลี้ยงดู อบรมสั่งสอน และให้ความรักความอบอุ่นแก่สมาชิกใหม่ของสังคม'],
+        ['สถาบันการศึกษา ซึ่งมุ่งเน้นการถ่ายทอดวิชาความรู้และทักษะอาชีพ','เน้นสอนวิชาการในโรงเรียน ไม่ใช่การอบรมเบื้องต้นภายในบ้าน'],
+        ['สถาบันศาสนา ซึ่งทำหน้าที่ยึดเหนี่ยวจิตใจและประกอบพิธีกรรมต่าง ๆ','เน้นหลักธรรมและพิธีกรรมความเชื่อ'],
+        ['สถาบันนันทนาการ ซึ่งส่งเสริมการใช้เวลาว่างให้เกิดความผ่อนคลายใจ','เกี่ยวข้องกับการพักผ่อน กีฬา และบันเทิง'],
+        'ครอบครัว = พื้นฐานแรกของชีวิต อบรม เลี้ยงดู ให้ความอบอุ่น',
+        'ดูที่คำว่า "บิดามารดา" และ "ภายในบ้าน"'),
+      Q(7,'B','ง่าย','การที่เยาวชนรวมตัวกันฝึกซ้อมฟุตบอลและจัดแข่งขันดนตรีในวันหยุดสุดสัปดาห์ จัดเป็นบทบาทของสถาบันใด',
+        ['สถาบันนันทนาการ เพราะช่วยสร้างความผ่อนคลายและใช้เวลาว่างเป็นประโยชน์','กีฬา ดนตรี และการพักผ่อนเพื่อคลายเครียดอยู่ในสถาบันนันทนาการ'],
+        ['สถาบันเศรษฐกิจ เพราะอาจก่อให้เกิดรายได้จากการจำหน่ายบัตรเข้าชม','จุดประสงค์หลักคือพักผ่อนหย่อนใจ ไม่ใช่การค้าขาย'],
+        ['สถาบันการเมืองการปกครอง เพราะมีการกำหนดกติกาการแข่งขันที่ชัดเจน','กติกากีฬาไม่ใช่กฎหมายปกครองประเทศ'],
+        ['สถาบันสื่อสารมวลชน เพราะเป็นการเผยแพร่ความสามารถให้ผู้อื่นรับชมได้','สื่อมวลชนเน้นกระจายข่าวสาร ไม่ใช่กิจกรรมพักผ่อน'],
+        'กีฬา ดนตรี ท่องเที่ยว ใช้เวลาว่าง = นันทนาการ',
+        'ฟุตบอล + ดนตรี + วันหยุด'),
+      Q(8,'B','ง่าย','การที่สถานีโทรทัศน์รายงานข่าวเตือนภัยพายุและเผยแพร่ข้อมูลการจราจรแก่ประชาชน จัดเป็นบทบาทของสถาบันใด',
+        ['สถาบันสื่อสารมวลชน เพราะทำหน้าที่เผยแพร่ข่าวสารสู่สังคมในวงกว้าง','ถ่ายทอดข้อมูลข่าวสาร ความรู้ และความเคลื่อนไหวไปยังผู้คนจำนวนมาก'],
+        ['สถาบันการเมืองการปกครอง เพราะเกี่ยวข้องกับความปลอดภัยของบ้านเมือง','ผู้รายงานข่าวคือสื่อ ไม่ใช่หน่วยงานออกกฎหมาย'],
+        ['สถาบันเศรษฐกิจ เพราะช่วยให้ประชาชนสามารถวางแผนการเดินทางค้าขาย','การรายงานข่าวไม่ใช่การผลิตหรือซื้อขายสินค้าโดยตรง'],
+        ['สถาบันการศึกษา เพราะให้ความรู้เกี่ยวกับสภาพอากาศแก่ผู้รับชมทุกคน','การศึกษาเน้นการเรียนการสอนอย่างเป็นระบบแบบแผน'],
+        'ข่าว โทรทัศน์ วิทยุ สื่อออนไลน์ = สื่อสารมวลชน',
+        'ดูที่คำว่า "สถานีโทรทัศน์รายงานข่าว"'),
+      Q(9,'B','ง่าย','กิจกรรมในข้อใดแสดงถึงบทบาทหน้าที่ของสถาบันเศรษฐกิจได้อย่างชัดเจนที่สุด',
+        ['การผลิตสินค้าเกษตร การแลกเปลี่ยนซื้อขาย และการกู้ยืมเงินจากธนาคาร','เกี่ยวข้องกับการผลิต การบริโภค การกระจายสินค้า และการเงินการธนาคาร'],
+        ['การเข้าคูหาเลือกตั้งสมาชิกสภาผู้แทนราษฎรเพื่อบริหารบ้านเมือง','เป็นสถาบันการเมืองการปกครอง'],
+        ['การเข้าร่วมพิธีเวียนเทียนในวันสำคัญทางศาสนาเพื่อความสงบทางใจ','เป็นสถาบันศาสนา'],
+        ['การเข้าร่วมอบรมหลักสูตรวิชาชีพระยะสั้นในวิทยาลัยเทคนิคของรัฐ','เป็นสถาบันการศึกษา'],
+        'ผลิต บริโภค ซื้อขาย ธนาคาร = เศรษฐกิจ',
+        'มองหาคำเกี่ยวกับสินค้าและธนาคาร'),
+      Q(10,'B','ง่าย','การออกกฎหมายเพื่อรักษาความสงบเรียบร้อยและตัดสินคดีความในชั้นศาล เป็นหน้าที่ของสถาบันใด',
+        ['สถาบันการเมืองการปกครอง ซึ่งใช้อำนาจรัฐในการดูแลความสงบเรียบร้อย','ทำหน้าที่ออกกฎหมาย บริหารประเทศ และพิจารณาพิพากษาคดี'],
+        ['สถาบันศาสนา ซึ่งมุ่งเน้นการสร้างศีลธรรมอันดีให้เกิดขึ้นในสังคมไทย','ศาสนาใช้หลักธรรมควบคุมใจ ไม่ใช้อำนาจศาล'],
+        ['สถาบันสื่อสารมวลชน ซึ่งทำหน้าที่ตรวจสอบการทำงานของหน่วยงานต่าง ๆ','ไม่มีอำนาจออกกฎหมายหรือตัดสินคดี'],
+        ['สถาบันครอบครัว ซึ่งคอยอบรมตักเตือนสมาชิกเมื่อกระทำผิดต่อผู้อื่น','ไม่มีอำนาจตามกฎหมายในการตัดสินคดีความ'],
+        'ออกกฎหมาย รัฐบาล ศาล เลือกตั้ง = การเมืองการปกครอง',
+        'มีคำว่า "กฎหมาย" และ "ชั้นศาล"'),
+      Q(36,'B','ปานกลาง','สถาบันใดที่มีหน้าที่ "ขัดเกลาทางสังคมอย่างเป็นทางการ" เพื่อถ่ายทอดความรู้วิชาการและทักษะอาชีพแก่เยาวชน',
+        ['สถาบันการศึกษา เพราะจัดหลักสูตรการสอนและประเมินผลอย่างเป็นระบบ','มีโรงเรียน วิทยาลัย มหาวิทยาลัย และหลักสูตรที่เป็นทางการ'],
+        ['สถาบันครอบครัว เพราะอบรมเลี้ยงดูบุตรอย่างใกล้ชิดตั้งแต่เกิด','ครอบครัวเป็นการขัดเกลาอย่างไม่เป็นทางการ'],
+        ['สถาบันนันทนาการ เพราะเน้นกิจกรรมสันทนาการในยามว่าง','ไม่ใช่องค์กรจัดการเรียนการสอนวิชาการ'],
+        ['สถาบันเศรษฐกิจ เพราะเน้นการผลิตและการกระจายทรัพยากรสินค้า','เกี่ยวข้องกับรายได้และตลาด ไม่ใช่หลักสูตรวิชาการ'],
+        'ขัดเกลาไม่เป็นทางการ = ครอบครัว | ขัดเกลาเป็นทางการ = โรงเรียน/การศึกษา',
+        'คำสำคัญคือ "เป็นทางการ" + "ความรู้วิชาการ"'),
+      Q(37,'B','ปานกลาง','การที่พุทธศาสนิกชนนำหลักพรหมวิหาร 4 มาเป็นแนวทางดำเนินชีวิตและตักบาตรในวันสำคัญ จัดเป็นบทบาทของสถาบันศาสนาในด้านใด',
+        ['การเป็นเครื่องยึดเหนี่ยวจิตใจและควบคุมพฤติกรรมทางศีลธรรมของสมาชิก','ศาสนาใช้ความเชื่อ บุญบาป และคำสอนกล่อมเกลาจิตใจให้คนทำดี'],
+        ['การออกบทลงโทษทางอาญาและบังคับปรับเงินแก่ผู้กระทำผิด','เป็นอำนาจของสถาบันการเมืองการปกครองและศาล'],
+        ['การส่งเสริมการแข่งขันเพื่อพัฒนาสินค้าและบริการในตลาด','เป็นบทบาทของสถาบันเศรษฐกิจ'],
+        ['การจัดสรรเวลาว่างด้วยการฝึกแข่งขันกีฬาเพื่อสุขภาพ','เป็นบทบาทของสถาบันนันทนาการ'],
+        'บุญ บาป ศีลธรรม จิตใจ พิธีกรรม = สถาบันศาสนา',
+        'พรหมวิหาร 4 = หลักธรรมทางใจ'),
+      Q(38,'B','ปานกลาง','ข้อใดเป็นบทบาทของสถาบันครอบครัวที่แตกต่างจากสถาบันทางสังคมอื่นอย่างเด่นชัดที่สุด',
+        ['การให้กำเนิดและเพิ่มสมาชิกใหม่ให้แก่สังคมพร้อมดูแลตั้งแต่วัยแรกเกิด','ไม่มีสถาบันอื่นใดแทนที่บทบาทการให้กำเนิดและเลี้ยงดูทางสายเลือดได้'],
+        ['การสร้างกฎระเบียบเพื่อควบคุมพฤติกรรมสมาชิกให้เป็นระเบียบ','หลายสถาบัน เช่น โรงเรียน รัฐ และศาสนา ต่างก็มีกฎระเบียบ'],
+        ['การอบรมปลูกฝังค่านิยมอันดีงามให้แก่เยาวชนในสังคม','สถาบันการศึกษาและศาสนาก็มีบทบาทอบรมค่านิยมด้วยเช่นกัน'],
+        ['การจัดกิจกรรมให้สมาชิกได้พูดคุยแลกเปลี่ยนความคิดเห็นกัน','สถาบันสื่อสารมวลชนและนันทนาการก็ทำได้เช่นกัน'],
+        'หน้าที่เฉพาะตัวสุดๆ ของครอบครัว = เพิ่มสมาชิกใหม่ (ให้กำเนิด+เลี้ยงดูแรกเกิด)',
+        'สิ่งใดที่โรงเรียนหรือรัฐทำแทนครอบครัวไม่ได้?'),
+      Q(39,'B','ท้าทาย','โรงเรียนจัดโครงการ "ตลาดนัดพอเพียง" ให้นักเรียนฝึกวางแผนการผลิต ตั้งราคา และขายของจริง กิจกรรมนี้เชื่อมโยงสถาบันใดเข้าด้วยกัน',
+        ['สถาบันการศึกษากับสถาบันเศรษฐกิจ','โรงเรียนเป็นแหล่งเรียนรู้และฝึกทักษะ ส่วนการผลิต ตั้งราคา และขายของเป็นเศรษฐกิจ'],
+        ['สถาบันการศึกษากับสถาบันการเมืองการปกครอง','ไม่มีการเลือกตั้ง ออกกฎหมาย หรือตัดสินคดีในกิจกรรมนี้'],
+        ['สถาบันครอบครัวกับสถาบันสื่อสารมวลชน','ไม่ได้เน้นการเลี้ยงดูในบ้านหรือการแพร่ข่าวสารผ่านสื่อ'],
+        ['สถาบันศาสนากับสถาบันนันทนาการ','ไม่ได้เน้นพิธีกรรมทางความเชื่อหรือกีฬาพักผ่อน'],
+        'โรงเรียน = การศึกษา | ผลิต+ตั้งราคา+ซื้อขาย = เศรษฐกิจ',
+        'แยก 2 คำหลัก: โรงเรียน + ตลาดนัดขายของ'),
+      Q(40,'B','ท้าทาย','เมื่อเกิดภัยพิบัติฉุกเฉิน ภาครัฐประกาศมาตรการช่วยเหลือ ส่วนสื่อออนไลน์ช่วยกระจายจุดรับบริจาคอย่างรวดเร็ว สะท้อนลักษณะใดของสถาบันทางสังคม',
+        ['ความเชื่อมโยงพึ่งพาอาศัยกันระหว่างสถาบันทางสังคมต่าง ๆ ในสังคม','แต่ละสถาบันทำหน้าที่ต่างกันแต่ประสานงานกันเพื่อรักษาเสถียรภาพสังคม'],
+        ['การที่สถาบันการเมืองการปกครองรวมอำนาจสื่อสารไว้ทั้งหมด','ในโจทย์แยกหน้าที่ระหว่างภาครัฐกับสื่อชัดเจน'],
+        ['การล่มสลายของสถาบันครอบครัวในช่วงเวลาที่เกิดเหตุฉุกเฉิน','ไม่มีข้อมูลระบุว่าสถาบันครอบครัวหยุดทำหน้าที่'],
+        ['การที่สถาบันเศรษฐกิจสามารถแก้ปัญหาสังคมได้โดยลำพัง','ต้องอาศัยหลายสถาบันประสานร่วมมือกัน'],
+        'หลายสถาบันช่วยกันคนละด้าน = ความเชื่อมโยงพึ่งพาอาศัยกัน',
+        'ภาครัฐ + สื่อออนไลน์ ร่วมมือกัน'),
+
+      // === หมวด C: บรรทัดฐาน วัฒนธรรม และจารีต (10 ข้อ) ===
+      Q(11,'C','ง่าย','การกระทำในข้อใดจัดเป็นการฝ่าฝืนบรรทัดฐานทางสังคมประเภทวิถีประชา',
+        ['การแซงคิวซื้อข้าวกลางวันและการสวมชุดสีฉูดฉาดไปร่วมงานศพ','เป็นการเสียมารยาทไม่เหมาะสม น่าตำหนิ จัดเป็นวิถีประชา'],
+        ['การแอบเป็นชู้กับคู่สมรสของผู้อื่นทั้งที่รู้ว่าผิดศีลธรรมอย่างร้ายแรง','สังคมประณามว่าชั่วช้า จัดเป็นการผิดจารีต'],
+        ['การทำร้ายร่างกายบิดามารดาผู้มีพระคุณจนได้รับบาดเจ็บสาหัส','ผิดศีลธรรมร้ายแรง จัดเป็นการผิดจารีตและกฎหมาย'],
+        ['การลักลอบทำร้ายผู้อื่นจนถึงแก่ความตายแล้วหลบหนีความผิดไป','ผิดจารีตและกฎหมายอาญาอย่างร้ายแรง'],
+        'วิถีประชา = ไม่เหมาะสม/น่าตำหนิ (แซงคิว แต่งตัวผิดงาน) | จารีต = ชั่วช้า/ร้ายแรง',
+        'หาข้อที่รุนแรงน้อยที่สุด แค่ "เสียมารยาท"'),
+      Q(12,'C','ง่าย','ข้อใดอธิบายความแตกต่างระหว่างคติธรรมและเนติธรรมในวัฒนธรรมอวัตถุได้ถูกต้อง',
+        ['คติธรรมเป็นความเชื่อที่ทำด้วยใจ ส่วนเนติธรรมเป็นกฎหมายและข้อบังคับ','คติธรรมเน้นคุณธรรมความเชื่อทางใจ เนติธรรมคือกฎหมาย/กฎระเบียบ'],
+        ['คติธรรมเป็นสิ่งของที่จับต้องได้ ส่วนเนติธรรมเป็นสิ่งของที่ใช้ในพิธีกรรม','ทั้งคู่เป็นวัฒนธรรมอวัตถุที่จับต้องไม่ได้'],
+        ['คติธรรมใช้ลงโทษผู้กระทำผิดทางอาญา ส่วนเนติธรรมใช้สอนเรื่องการไหว้','สลับกัน กฎหมายที่ใช้ลงโทษคือเนติธรรม'],
+        ['คติธรรมเกิดขึ้นเฉพาะในต่างประเทศ ส่วนเนติธรรมเกิดขึ้นเฉพาะในไทย','มีอยู่ทุกสังคมทั่วโลก'],
+        'อวัตถุ: คติธรรม = ทำด้วยใจ | เนติธรรม = กฎหมาย',
+        'คำว่า "เนติ" แปลว่า กฎหมาย'),
+      Q(13,'C','ง่าย','สาเหตุสำคัญที่ทำให้วัฒนธรรมในแต่ละภูมิภาคของประเทศไทยมีความแตกต่างกันคือข้อใด',
+        ['ความแตกต่างด้านความเชื่อดั้งเดิมและสภาพภูมิศาสตร์ของแต่ละพื้นที่','ภูมิอากาศ ภูมิประเทศ และความเชื่อท้องถิ่นหล่อหลอมวิถีชีวิต อาหาร และประเพณี'],
+        ['ความแตกต่างด้านกฎหมายอาญาที่บังคับใช้ไม่เหมือนกันในแต่ละจังหวัด','กฎหมายอาญาบังคับใช้เท่ากันทั่วประเทศ'],
+        ['ความแตกต่างด้านอายุการทำบัตรประชาชนที่กำหนดไม่เท่ากันในแต่ละภาค','ทุกภาคเริ่มทำอายุ 7 ปีเท่ากัน'],
+        ['ความแตกต่างด้านวันสิทธิมนุษยชนโลกซึ่งแต่ละภาคกำหนดไม่ตรงกัน','ตรงกันทั่วโลกคือ 10 ธันวาคม'],
+        'วัฒนธรรมแต่ละภาคต่างกันเพราะ \'ความเชื่อและสภาพภูมิศาสตร์\'',
+        'กฎหมายและบัตร ปชช. เหมือนกันทั้งประเทศ'),
+      Q(14,'C','ง่าย','การจับคู่ระหว่างประเทศต้นกำเนิดกับวัฒนธรรมด้านกีฬาที่เผยแพร่เข้ามายังไทยในข้อใดถูกต้อง',
+        ['ประเทศเกาหลีใต้กับกีฬาเทควันโด และประเทศจีนกับศิลปะกังฟู','เทควันโดมาจากเกาหลีใต้ ซูโม่/ยูโดมาจากญี่ปุ่น กังฟูมาจากจีน'],
+        ['ประเทศเกาหลีใต้กับกีฬาซูโม่ และประเทศญี่ปุ่นกับกีฬาเทควันโด','สลับกัน ซูโม่เป็นญี่ปุ่น เทควันโดเป็นเกาหลีใต้'],
+        ['ประเทศญี่ปุ่นกับศิลปะกังฟู และประเทศจีนกับกีฬายูโดมาตรฐาน','สลับกัน กังฟูเป็นจีน ยูโดเป็นญี่ปุ่น'],
+        ['ประเทศจีนกับกีฬาเทควันโด และประเทศเกาหลีใต้กับกีฬาซูโม่','จับคู่ผิดทั้งสองประเทศ'],
+        'เกาหลีใต้ = เทควันโด | ญี่ปุ่น = ยูโด, ซูโม่ | จีน = กังฟู',
+        'กังฟูเส้าหลิน = จีน'),
+      Q(15,'C','ง่าย','เหตุการณ์ใดจัดเป็นความผิดประเภทจารีตซึ่งสังคมถือว่าชั่วช้าและรับไม่ได้อย่างยิ่ง',
+        ['การเป็นชู้กับคนที่มีคู่ครองแล้วและการทำร้ายร่างกายบิดามารดา','ละเมิดศีลธรรมอันดีงาม สังคมประณามว่าชั่วช้าร้ายแรง'],
+        ['การพูดคุยเสียงดังในโรงภาพยนตร์และการแต่งกายไม่สุภาพเข้าวัด','เป็นการเสียมารยาท จัดเป็นผิดวิถีประชา'],
+        ['การเดินแซงแถวขึ้นรถโดยสารประจำทางและการไม่กล่าวคำขอบคุณ','เป็นพฤติกรรมไม่เหมาะสม จัดเป็นผิดวิถีประชา'],
+        ['การสวมเสื้อผ้าสีแดงสดไปร่วมงานพิธีศพของบุคคลในหมู่บ้าน','แต่งกายผิดกาลเทศะ จัดเป็นผิดวิถีประชา'],
+        'เป็นชู้ / ทำร้ายพ่อแม่ / ฆ่าคน = ผิดจารีต (ชั่วช้า)',
+        'เลือกข้อที่รุนแรงผิดศีลธรรมที่สุด'),
+      Q(41,'C','ปานกลาง','พฤติกรรมหรือสิ่งใดต่อไปนี้จัดเป็น "วัฒนธรรมทางวัตถุ" ทั้งหมด',
+        ['เรือนไทยทรงจั่ว ผ้าไหมแพรวา และเครื่องเบญจรงค์','เป็นสิ่งประดิษฐ์ที่มนุษย์สร้างขึ้น จับต้องได้ มองเห็นได้'],
+        ['ความกตัญญูกตเวที การไหว้ผู้ใหญ่ และเพลงกล่อมเด็ก','ล้วนเป็นวัฒนธรรมอวัตถุที่จับต้องเป็นชิ้นไม่ได้'],
+        ['กฎหมายจราจร ข้อบังคับโรงเรียน และคำสอนทางศาสนา','กฎหมายและคำสอนเป็นเนติธรรมและคติธรรม ซึ่งจับต้องไม่ได้'],
+        ['ขันโตกล้านนา การแต่งกายถูกกาลเทศะ และความเชื่อเรื่องโชคลาง','การแต่งกายและโชคลางเป็นอวัตถุธรรม'],
+        'จับต้องได้เป็นชิ้น = วัตถุธรรม | นามธรรมจับต้องไม่ได้ = อวัตถุธรรม',
+        'หาข้อที่ทุกอย่างจับต้องได้ด้วยมือ'),
+      Q(42,'C','ง่าย','การยกมือไหว้ผู้ใหญ่ การกล่าวคำขอบคุณ และการแต่งกายสุภาพเข้าวัด จัดเป็นบรรทัดฐานทางสังคมประเภทใด',
+        ['วิถีประชา เพราะเป็นแนวทางประพฤติปฏิบัติที่ดีงามในชีวิตประจำวัน','หากไม่ทำจะถูกมองว่าไม่สุภาพหรือขาดมารยาท แต่ไม่รุนแรงถึงขั้นประณามว่าชั่วช้า'],
+        ['จารีต เพราะหากฝ่าฝืนจะถูกขับไล่ออกจากสังคมทันที','การไม่กล่าวขอบคุณไม่ได้รุนแรงถึงระดับผิดจารีต'],
+        ['กฎหมาย เพราะมีเจ้าหน้าที่ตำรวจสั่งปรับเงินโดยตรง','ไม่มีกฎหมายอาญาลงโทษผู้ที่ลืมยกมือไหว้ผู้ใหญ่'],
+        ['เนติธรรม เพราะเป็นข้อบังคับที่บัญญัติเป็นลายลักษณ์อักษรของศาล','เนติธรรมคือกฎหมายที่มีบทลงโทษจากรัฐ'],
+        'ไหว้ ขอบคุณ แต่งกาย ทานอาหารมีมารยาท = วิถีประชา',
+        'มารยาทประจำวัน'),
+      Q(43,'C','ปานกลาง','ข้อใดเรียงลำดับความเข้มงวดของบทลงโทษทางสังคมจาก "เบาที่สุดไปหนักที่สุด" ได้ถูกต้อง',
+        ['วิถีประชา → จารีต → กฎหมาย','วิถีประชาแค่ตำหนิ จารีตถูกประณาม/รังเกียจ กฎหมายมีโทษจากรัฐชัดเจน เช่น ปรับหรือจำคุก'],
+        ['จารีต → วิถีประชา → กฎหมาย','วิถีประชาเบากว่าจารีต จึงต้องขึ้นก่อนจารีต'],
+        ['วิถีประชา → กฎหมาย → จารีต','กฎหมายมีสภาพบังคับจากรัฐเป็นทางการและเข้มงวดที่สุด'],
+        ['กฎหมาย → จารีต → วิถีประชา','เรียงกลับด้านจากหนักที่สุดไปเบาที่สุด'],
+        'ตำหนิ (วิถีประชา) < ประณาม (จารีต) < จำคุก/ปรับ (กฎหมาย)',
+        'อันไหนโทษเบาสุดขึ้นก่อน'),
+      Q(44,'C','ท้าทาย','ประเพณีบุญบั้งไฟภาคอีสานและประเพณียี่เป็งภาคเหนือ สะท้อนความแตกต่างทางวัฒนธรรมจากปัจจัยใดเป็นสำคัญ',
+        ['ความเชื่อดั้งเดิมในท้องถิ่นและสภาพภูมิศาสตร์/ฤดูกาลที่ต่างกัน','บุญบั้งไฟเกี่ยวกับความเชื่อขอฝนในพื้นที่แห้งแล้ง ส่วนยี่เป็งเกี่ยวกับความเชื่อบูชาและสายน้ำภาคเหนือ'],
+        ['อัตราภาษีมูลค่าเพิ่มที่เรียกเก็บแตกต่างกันในแต่ละภาค','VAT 7% เท่ากันทั่วประเทศไทย'],
+        ['ข้อกำหนดของวันสิทธิมนุษยชนโลกในแต่ละภูมิภาค','ตรงกันทั่วโลกคือ 10 ธันวาคม'],
+        ['มาตรฐานการตัดสินโทษอาญาระหว่างศาลแต่ละภาค','ใช้ประมวลกฎหมายอาญาเดียวกันทั่วประเทศ'],
+        'ประเพณีต่างภาค = ภูมิประเทศ ฤดูกาล ความเชื่อท้องถิ่น',
+        'เชื่อมกับสภาพอากาศและท้องถิ่น'),
+      Q(45,'C','ท้าทาย','เมื่อสังคมไทยรับการใช้ช้อนส้อมและการแต่งกายสากลเข้ามาปรับใช้ให้เหมาะกับวิถีไทย เรียกว่ากระบวนการใด',
+        ['การเลือกรับและผสมผสานทางวัฒนธรรม','รับองค์ประกอบต่างชาติมาปรับประยุกต์ให้กลมกลืนกับวิถีชีวิตเดิมของไทย'],
+        ['การทำลายวัฒนธรรมดั้งเดิมให้สูญหายไปทั้งหมด','วัฒนธรรมไทยเดิมยังดำรงอยู่และผสมผสานเข้าด้วยกัน'],
+        ['การบังคับใช้กฎหมายเนติธรรมจากต่างประเทศ','ไม่ใช่การบังคับด้วยกฎหมาย แต่เป็นการรับทางสังคม'],
+        ['การละเมิดบรรทัดฐานประเภทจารีตอย่างร้ายแรง','การใช้ช้อนส้อมไม่ขัดต่อศีลธรรมอันดีงามของสังคม'],
+        'รับของนอกมาปรับให้เข้ากับไทย = ผสมผสาน/ปรับเปลี่ยนวัฒนธรรม',
+        'ไม่ได้ทิ้งของเดิม แต่เอามาปรับใช้ร่วมกัน'),
+
+      // === หมวด D: สิทธิมนุษยชน (10 ข้อ) ===
+      Q(16,'D','ง่าย','หัวใจสำคัญของหลักสิทธิมนุษยชนคือข้อใด',
+        ['ความเท่าเทียมกันและการเคารพศักดิ์ศรีความเป็นมนุษย์ของทุกคน','เป็นสิทธิที่ติดตัวมาแต่เกิด ทุกคนเท่าเทียมกันโดยไม่เลือกปฏิบัติ'],
+        ['การมอบสิทธิพิเศษแก่ผู้ที่มีฐานะร่ำรวยหรือมีตำแหน่งสูงกว่าผู้อื่น','เป็นการเลือกปฏิบัติที่ขัดต่อหลักสิทธิมนุษยชน'],
+        ['การให้เสรีภาพในการแสดงความคิดเห็นจนละเมิดสิทธิของผู้อื่นได้','เสรีภาพต้องมีขอบเขตไม่ละเมิดผู้อื่น'],
+        ['การกำหนดให้บุคคลที่นับถือศาสนาต่างกันได้รับสิทธิไม่เท่าเทียมกัน','ทุกคนต้องเท่าเทียมกันไม่แบ่งแยกศาสนา'],
+        'สิทธิมนุษยชน = เท่าเทียมกัน + ศักดิ์ศรีความเป็นมนุษย์',
+        'ไม่แบ่งแยก ไม่เลือกปฏิบัติ'),
+      Q(17,'D','ง่าย','วันสิทธิมนุษยชนแห่งสหประชาชาติตรงกับวันที่เท่าใด และตรงกับวันสำคัญใดของประเทศไทย',
+        ['วันที่ 10 ธันวาคมของทุกปี ซึ่งตรงกับวันรัฐธรรมนูญของประเทศไทย','10 ธ.ค. เป็นทั้งวันสิทธิมนุษยชนโลกและวันรัฐธรรมนูญไทย'],
+        ['วันที่ 5 ธันวาคมของทุกปี ซึ่งตรงกับวันหยุดราชการประจำปีของไทย','5 ธ.ค. เป็นวันชาติและวันพ่อแห่งชาติ'],
+        ['วันที่ 10 พฤศจิกายนของทุกปี ซึ่งตรงกับวันพระราชทานรัฐธรรมนูญ','เดือนที่ถูกต้องคือธันวาคม'],
+        ['วันที่ 12 สิงหาคมของทุกปี ซึ่งตรงกับวันแม่แห่งชาติของประเทศไทย','12 ส.ค. เป็นวันแม่แห่งชาติ'],
+        '10 ธ.ค. = วันสิทธิมนุษยชนโลก = วันรัฐธรรมนูญไทย',
+        'เดือนธันวาคม วันที่ 10'),
+      Q(18,'D','ง่าย','องค์กรใดต่อไปนี้ของสหประชาชาติที่มีบทบาทสำคัญในการคุ้มครองสิทธิของเด็กและเยาวชน',
+        ['องค์การทุนเพื่อเด็กแห่งสหประชาชาติ หรือ ยูนิเซฟ (UNICEF)','ดูแลด้านสิทธิ สุขภาพ และการศึกษาของเด็กทั่วโลก'],
+        ['องค์การการค้าโลก ซึ่งมุ่งเน้นการเจรจาด้านภาษีและสินค้าส่งออก','WTO ดูแลการค้าระหว่างประเทศ'],
+        ['กองทุนการเงินระหว่างประเทศ ซึ่งช่วยเหลือด้านเสถียรภาพทางการเงิน','IMF ดูแลเสถียรภาพการเงิน'],
+        ['สมาคมกีฬาฟุตบอลระหว่างประเทศ ซึ่งควบคุมการแข่งขันกีฬาระดับโลก','FIFA ดูแลกีฬาฟุตบอล'],
+        'คุ้มครองเด็กทั่วโลก = UNICEF (ยูนิเซฟ)',
+        'องค์กรที่มีคำว่า "เพื่อเด็ก"'),
+      Q(19,'D','ง่าย','ข้อใดเป็นการปฏิบัติตนบนสื่อสังคมออนไลน์ที่สอดคล้องกับหลักสิทธิมนุษยชนมากที่สุด',
+        ['ตรวจสอบข้อเท็จจริงก่อนแชร์ข้อมูลและไม่โพสต์ข้อความดูหมิ่นผู้อื่น','เป็นการเคารพสิทธิและศักดิ์ศรีความเป็นมนุษย์บนโลกออนไลน์'],
+        ['นำภาพถ่ายส่วนตัวของเพื่อนมาตัดต่อล้อเลียนเพื่อสร้างความบันเทิง','ละเมิดสิทธิส่วนบุคคลและทำให้ผู้อื่นอับอาย'],
+        ['เผยแพร่ชื่อและที่อยู่ของคู่กรณีเพื่อให้สังคมช่วยกันรุมต่อว่า','ละเมิดข้อมูลส่วนบุคคลและกลั่นแกล้งออนไลน์'],
+        ['แสดงความคิดเห็นด้วยถ้อยคำหยาบคายเพราะถือเป็นเสรีภาพส่วนตัว','ใช้เสรีภาพเกินขอบเขตละเมิดศักดิ์ศรีผู้อื่น'],
+        'คิดก่อนโพสต์ ไม่บูลลี่ ไม่เปิดข้อมูลส่วนตัวผู้อื่น',
+        'หาข้อที่เคารพสิทธิผู้อื่นเพียงข้อเดียว'),
+      Q(20,'D','ง่าย','สิทธิในข้อใดต่อไปนี้เป็นสิทธิขั้นพื้นฐานที่บุคคลพึงได้รับอย่างเท่าเทียมกันตั้งแต่เกิด',
+        ['สิทธิในการศึกษา สิทธิในการรักษาพยาบาล และสิทธิในสัญชาติ','เป็นสิทธิมนุษยชนขั้นพื้นฐานที่ทุกคนพึงได้รับ'],
+        ['สิทธิในการยึดครองทรัพย์สินของผู้อื่นโดยไม่ต้องได้รับความยินยอม','เป็นการละเมิดกฎหมายและทรัพย์สิน'],
+        ['สิทธิในการหลีกเลี่ยงการปฏิบัติตามกฎหมายบ้านเมืองเมื่อไม่พึงใจ','ทุกคนต้องเคารพกฎหมายเท่าเทียมกัน'],
+        ['สิทธิในการรับราชการทันทีโดยไม่ต้องผ่านการสอบคัดเลือกตามเกณฑ์','ต้องผ่านการคัดเลือกอย่างยุติธรรม'],
+        'สิทธิพื้นฐานแต่เกิด: การศึกษา เชื้อชาติ สัญชาติ การรักษาพยาบาล',
+        '3 สิทธิที่รัฐต้องคุ้มครองทุกคนอย่างเท่าเทียม'),
+      Q(46,'D','ปานกลาง','ตามหลักสิทธิเด็กแห่งสหประชาชาติ สิทธิ 4 ประการที่เด็กทุกคนพึงได้รับคือข้อใด',
+        ['สิทธิที่จะมีชีวิตอยู่รอด การคุ้มครอง การพัฒนา และการมีส่วนร่วม','เป็นหลัก 4 ประการของอนุสัญญาว่าด้วยสิทธิเด็ก UNCRC'],
+        ['สิทธิในการเลือกตั้ง สิทธิการสมรส สิทธิรับบุตรบุญธรรม และสิทธิเสียภาษี','ไม่ใช่สิทธิเด็ก 4 ประการ และมีเกณฑ์อายุเฉพาะ'],
+        ['สิทธิในการมีทรัพย์สินส่วนตัว สิทธิการกู้เงิน และสิทธิประกอบธุรกิจเต็มรูปแบบ','ไม่ใช่หัวใจสิทธิเด็กทั้ง 4 ประการ'],
+        ['สิทธิในการไม่เข้าเรียน สิทธิการเล่นเกมไม่จำกัด และสิทธิละเมิดกฎโรงเรียน','ไม่สอดคล้องกับสิทธิและหน้าที่ของเด็ก'],
+        'จำ 4 คำ: อยู่รอด – คุ้มครอง – พัฒนา – มีส่วนร่วม',
+        'อยู่รอด คุ้มครอง พัฒนา มีส่วนร่วม'),
+      Q(47,'D','ปานกลาง','เด็กนักเรียนถูกเพื่อนกลั่นแกล้งและบังคับให้ทำงานบ้านแทนทุกวัน การกระทำดังกล่าวละเมิดสิทธิมนุษยชนด้านใดมากที่สุด',
+        ['สิทธิในการได้รับการคุ้มครองและศักดิ์ศรีความเป็นมนุษย์','การบังคับข่มเหงและบูลลี่ทำลายความปลอดภัยทางกายใจและศักดิ์ศรีของเด็ก'],
+        ['สิทธิในการได้รับสัญชาติไทยตั้งแต่แรกเกิด','ไม่ได้เกี่ยวข้องกับการเพิกถอนสัญชาติ'],
+        ['สิทธิในการจัดตั้งพรรคการเมืองและลงสมัครรับเลือกตั้ง','ไม่เกี่ยวกับการเมืองการปกครอง'],
+        ['สิทธิในการยกเว้นภาษีเงินได้บุคคลธรรมดาประจำปี','ไม่เกี่ยวกับภาระภาษีอากร'],
+        'ถูกบังคับ/รังแก/บูลลี่ = ละเมิดสิทธิการคุ้มครอง & ศักดิ์ศรี',
+        'การกลั่นแกล้งกระทบต่อความปลอดภัยและศักดิ์ศรี'),
+      Q(48,'D','ท้าทาย','ข้อใดเป็นตัวอย่างของ "การละเมิดสิทธิมนุษยชน" ที่เกิดขึ้นได้ในชีวิตประจำวัน',
+        ['ร้านค้าปฏิเสธรับสมัครงานผู้พิการทั้งที่มีคุณสมบัติตรงตามตำแหน่งทุกประการ','เป็นการเลือกปฏิบัติอย่างไม่เป็นธรรมเพราะสภาพร่างกาย'],
+        ['โรงเรียนกำหนดให้นักเรียนใส่ชุดพละในวันที่มีเรียนวิชาพลศึกษา','เป็นระเบียบที่เท่าเทียมกันทุกคน ไม่ละเมิดสิทธิ'],
+        ['โรงพยาบาลจัดคิวรักษาผู้ป่วยฉุกเฉินหนักให้เข้าห้องตรวจก่อนผู้ป่วยอาการเล็กน้อย','เป็นการจัดลำดับเพื่อรักษาชีวิต ไม่ใช่การเลือกปฏิบัติ'],
+        ['ตำรวจสั่งปรับผู้ขับขี่รถจักรยานยนต์ที่ไม่สวมหมวกนิรภัยตามกฎหมาย','เป็นการบังคับใช้กฎหมายเพื่อความปลอดภัย'],
+        'ปฏิเสธ/กีดกันเพราะเพศ เชื้อชาติ ความพิการ ศาสนา = เลือกปฏิบัติ!',
+        'มองหาข้อที่เป็นการกีดกันไม่เป็นธรรม'),
+      Q(49,'D','ปานกลาง','หน่วยงานอิสระใดในประเทศไทยมีหน้าที่โดยตรงในการตรวจสอบและรายงานการละเมิดสิทธิมนุษยชน',
+        ['คณะกรรมการสิทธิมนุษยชนแห่งชาติ หรือ กสม.','เป็นองค์กรอิสระตามรัฐธรรมนูญที่ดูแลเรื่องสิทธิมนุษยชนในประเทศ'],
+        ['ธนาคารแห่งประเทศไทย','ดูแลเสถียรภาพทางการเงินและนโยบายการเงิน'],
+        ['สำนักงานสลากกินแบ่งรัฐบาล','ดูแลการออกสลากกินแบ่ง'],
+        ['กรมสรรพากร','ดูแลการจัดเก็บภาษีอากรของรัฐ'],
+        'สิทธิมนุษยชนในไทย = กสม. | สิทธิเด็กโลก = UNICEF',
+        'ชื่อย่อ 3 ตัวอักษร: กสม.'),
+      Q(50,'D','ท้าทาย','ข้อใดกล่าวถูกต้องที่สุดเกี่ยวกับความสัมพันธ์ระหว่าง "สิทธิ เสรีภาพ และหน้าที่" ของพลเมือง',
+        ['การใช้สิทธิเสรีภาพต้องไม่ละเมิดสิทธิผู้อื่นและต้องควบคู่กับความรับผิดชอบต่อสังคม','สิทธิและเสรีภาพมีขอบเขตและต้องสมดุลกับหน้าที่ตามกฎหมาย'],
+        ['เมื่อมีเสรีภาพแล้วบุคคลสามารถกระทำสิ่งใดก็ได้โดยไม่ต้องรับผิดชอบ','เสรีภาพที่ไร้ขอบเขตทำให้เกิดความเดือดร้อนและละเมิดสิทธิผู้อื่น'],
+        ['ผู้ที่เสียภาษีสูงกว่ามีสิทธิแสดงความคิดเห็นได้มากกว่าคนอื่น','ทุกคนมีสิทธิและศักดิ์ศรีเท่าเทียมกัน'],
+        ['หน้าที่เป็นสิ่งที่ใช้บังคับเฉพาะข้าราชการเท่านั้นไม่เกี่ยวกับประชาชนทั่วไป','พลเมืองทุกคนมีหน้าที่ตามกฎหมายและรัฐธรรมนูญ'],
+        'เสรีภาพของฉันสิ้นสุดลง เมื่อเสรีภาพของผู้อื่นเริ่มต้นขึ้น',
+        'เสรีภาพต้องมีขอบเขตไม่กระทบคนอื่น'),
+
+      // === หมวด E: กฎหมายแพ่งและทั่วไป (10 ข้อ) ===
+      Q(21,'E','ง่าย','บุคคลใดได้รับการยกย่องให้เป็นบิดาแห่งกฎหมายไทย และกฎหมายกำหนดให้ทำบัตรประชาชนเมื่ออายุเท่าใด',
+        ['กรมหลวงราชบุรีดิเรกฤทธิ์ และเริ่มทำบัตรเมื่ออายุ 7 ปี (อายุบัตร 8 ปี)','ทรงเป็นบิดาแห่งกฎหมายไทย ทำบัตรตอน 7 ปี อายุการใช้งาน 8 ปี'],
+        ['กรมพระยาดำรงราชานุภาพ และเริ่มทำบัตรเมื่ออายุ 8 ปี (อายุบัตร 7 ปี)','ทรงเป็นบิดาแห่งประวัติศาสตร์ไทย และตัวเลขสลับกัน'],
+        ['กรมหลวงราชบุรีดิเรกฤทธิ์ และเริ่มทำบัตรเมื่ออายุ 15 ปี (อายุบัตร 10 ปี)','อายุทำบัตรคือ 7 ปี อายุบัตร 8 ปี'],
+        ['พระยาสุริยันต์นุวัตร และเริ่มทำบัตรเมื่ออายุ 18 ปี (อายุบัตร 8 ปี)','พระนามไม่ถูกต้องและอายุเริ่มทำบัตรคือ 7 ปี'],
+        'บิดากฎหมายไทย = กรมหลวงราชบุรีดิเรกฤทธิ์ | ทำบัตร 7 ปี อายุบัตร 8 ปี',
+        'จำเลขคู่เรียงกัน: ทำ 7 อายุบัตร 8'),
+      Q(22,'E','ง่าย','ข้อใดกล่าวถึงสินสมรสและสินส่วนตัวได้ถูกต้องตามหลักกฎหมายแพ่ง',
+        ['สินส่วนตัวมีอยู่ก่อนสมรส ส่วนสินสมรสคือทรัพย์ที่หามาได้หลังจดทะเบียนสมรส','ทรัพย์ก่อนจดทะเบียนเป็นส่วนตัว ทรัพย์ได้มาหลังจดทะเบียนเป็นสินสมรส'],
+        ['สินส่วนตัวคือเงินเดือนหลังสมรส ส่วนสินสมรสคือที่ดินที่มีอยู่ก่อนแต่งงาน','สลับความหมายกันอย่างสิ้นเชิง'],
+        ['สินส่วนตัวและสินสมรสต้องนำมาแบ่งครึ่งกันทั้งหมดตั้งแต่ก่อนจดทะเบียน','สินส่วนตัวไม่ต้องแบ่งครึ่ง'],
+        ['สินสมรสเกิดขึ้นทันทีที่จัดงานเลี้ยงแต่งงานโดยไม่ต้องจดทะเบียนสมรส','กฎหมายยึดการ \'จดทะเบียนสมรส\' เท่านั้น'],
+        'ก่อนจดทะเบียน = สินส่วนตัว | หลังจดทะเบียน = สินสมรส',
+        'กฎหมายยึด "การจดทะเบียนสมรส" เป็นเส้นแบ่ง'),
+      Q(23,'E','ง่าย','ข้อใดระบุเงื่อนไขด้านอายุตามกฎหมายแพ่งได้ถูกต้องตรงกันทั้งหมด',
+        ['สมรสโดยพ่อแม่ยินยอมอายุ 18 ปี และรับบุตรบุญธรรมผู้รับต้องอายุขั้นต่ำ 25 ปี','สมรส 18 ปี และรับบุตรบุญธรรมอายุไม่ต่ำกว่า 25 ปี ห่างกัน 15 ปี'],
+        ['สมรสโดยพ่อแม่ยินยอมอายุ 15 ปี และรับบุตรบุญธรรมผู้รับต้องอายุขั้นต่ำ 18 ปี','ตัวเลขน้อยกว่าเกณฑ์ที่กฎหมายกำหนด'],
+        ['สมรสโดยพ่อแม่ยินยอมอายุ 20 ปี และรับบุตรบุญธรรมต้องอายุห่างกัน 10 ปี','20 ปีคือบรรลุนิติภาวะ และระยะห่างต้องอย่างน้อย 15 ปี'],
+        ['สมรสโดยพ่อแม่ยินยอมอายุ 18 ปี และรับบุตรบุญธรรมต้องอายุห่างกัน 25 ปี','25 ปีคืออายุขั้นต่ำผู้รับ ส่วนระยะห่างคือ 15 ปี'],
+        'สมรส 18 | รับบุตรบุญธรรม 25 ห่างกัน 15 ปี',
+        'จับคู่ตัวเลข 18 และ 25'),
+      Q(24,'E','ง่าย','การกู้ยืมเงินและการรับโทษของเด็กตามกฎหมายที่ระบุไว้ในบทเรียนข้อใดถูกต้อง',
+        ['ดอกเบี้ยไม่เกินร้อยละ 15 และเด็กอายุไม่เกิน 12 ปีบริบูรณ์ไม่ต้องรับโทษ','ห้ามเรียกดอกเบี้ยเกิน 15% ต่อปี และเด็กอายุไม่เกิน 12 ปีทำผิดไม่ต้องรับโทษ'],
+        ['ดอกเบี้ยไม่เกินร้อยละ 25 และเด็กอายุไม่เกิน 15 ปีบริบูรณ์ไม่ต้องรับโทษ','ตัวเลขเกินกว่าเกณฑ์ที่กฎหมายกำหนด'],
+        ['ดอกเบี้ยไม่เกินร้อยละ 12 และเด็กอายุไม่เกิน 18 ปีบริบูรณ์ไม่ต้องรับโทษ','สลับและคลาดเคลื่อนจากกฎหมาย'],
+        ['ดอกเบี้ยไม่เกินร้อยละ 7 และเด็กอายุไม่เกิน 10 ปีบริบูรณ์ไม่ต้องรับโทษ','7% คือ VAT ไม่ใช่เพดานดอกเบี้ยเงินกู้'],
+        'ดอกเบี้ยไม่เกิน 15% | เด็กไม่เกิน 12 ปีไม่ต้องรับโทษ',
+        '15% และ 12 ปี'),
+      Q(25,'E','ง่าย','ข้อใดอธิบายความแตกต่างของภาษีทางตรง ภาษีทางอ้อม และการยกเว้นภาษีเงินได้ได้ถูกต้อง',
+        ['ภาษีทางตรงเก็บจากรายได้ ทางอ้อมคือ VAT 7% และยกเว้นเงินได้ไม่เกิน 150,000 บาท','ทางตรงเก็บจากรายได้ผู้มีเงินได้ ทางอ้อมเก็บจากการซื้อสินค้า 7% ยกเว้นไม่เกิน 150,000 บ.'],
+        ['ภาษีทางตรงคือ VAT 7% ทางอ้อมเก็บจากรายได้ และยกเว้นเงินได้ไม่เกิน 100,000 บาท','สลับประเภทภาษีและเกณฑ์ยกเว้นผิด'],
+        ['ภาษีทางตรงเก็บจากการซื้อสินค้า ทางอ้อมเก็บจากเงินเดือน และยกเว้นไม่เกิน 200,000 บาท','สลับกันและตัวเลขยกเว้นผิด'],
+        ['ภาษีทั้งสองประเภทเรียกเก็บจากผู้มีรายได้เท่านั้น และยกเว้นไม่เกิน 150,000 บาท','ภาษีทางอ้อม VAT เก็บจากผู้ซื้อสินค้าทุกคน'],
+        'ทางตรง = รายได้ | ทางอ้อม = VAT 7% | ยกเว้น ≤ 150,000 บาท',
+        'VAT 7% เป็นภาษีทางอ้อมที่ผลักภาระได้'),
+      Q(51,'E','ปานกลาง','นายกิตติ์ซื้อที่ดินไว้ก่อนจดทะเบียนสมรส ต่อมาหลังจดทะเบียนนำเงินเดือนที่ได้ระหว่างสมรสไปซื้อรถยนต์ ข้อใดจำแนกได้ถูกต้อง',
+        ['ที่ดินเป็นสินส่วนตัว ส่วนเงินเดือนและรถยนต์เป็นสินสมรส','ดูที่เวลา: ก่อนจดทะเบียน=ส่วนตัว หลังจดทะเบียน=สินสมรส'],
+        ['ที่ดินเป็นสินสมรส ส่วนรถยนต์เป็นสินส่วนตัว','สลับกัน เพราะที่ดินซื้อมาก่อนจดทะเบียน'],
+        ['ทั้งที่ดินและรถยนต์ถือเป็นสินส่วนตัวทั้งหมด','รถยนต์ซื้อด้วยเงินเดือนหลังจดทะเบียนจึงเป็นสินสมรส'],
+        ['ทั้งที่ดินและรถยนต์ถือเป็นสินสมรสทั้งหมด','ที่ดินที่มีอยู่ก่อนจดทะเบียนยังคงเป็นสินส่วนตัว'],
+        'เช็กเส้นแบ่งที่คำว่า "ก่อน" หรือ "หลัง" จดทะเบียนสมรส',
+        'ที่ดินมาก่อนจดทะเบียน / รถยนต์มาหลังจดทะเบียน'),
+      Q(52,'E','ท้าทาย','นางสาวแพรวอายุ 28 ปี ต้องการรับเด็กหญิงมิ้นอายุ 10 ปี เป็นบุตรบุญธรรม เธอสามารถทำได้หรือไม่ เพราะเหตุใด',
+        ['ได้ เพราะอายุผู้รับครบ 25 ปี และห่างจากเด็ก 18 ปี ซึ่งเกินเกณฑ์ขั้นต่ำ 15 ปี','28 ≥ 25 และ 28 − 10 = 18 ≥ 15 ผ่านทั้ง 2 เงื่อนไข!'],
+        ['ไม่ได้ เพราะอายุของผู้รับกับเด็กต้องห่างกันอย่างน้อย 25 ปี','เกณฑ์ระยะห่างคือ 15 ปี ไม่ใช่ 25 ปี'],
+        ['ไม่ได้ เพราะผู้รับบุตรบุญธรรมต้องมีอายุอย่างน้อย 30 ปีบริบูรณ์','เกณฑ์ขั้นต่ำคือ 25 ปี ไม่ใช่ 30 ปี'],
+        ['ได้ แต่ต้องให้ผู้รับมีอายุมากกว่าเด็กเพียง 10 ปีเท่านั้น','ระยะห่างขั้นต่ำต้อง 15 ปี ไม่ใช่ 10 ปี'],
+        'คำนวณ 2 ขั้น: (1) ผู้รับ ≥ 25? (2) ผลต่างอายุ ≥ 15?',
+        'ลองลบเลข 28 − 10 ดูเจ้าค่ะ'),
+      Q(53,'E','ปานกลาง','หากผู้ให้กู้คิดดอกเบี้ยร้อยละ 20 ต่อปีในการทำสัญญากู้ยืมเงิน ข้อใดกล่าวถูกต้องตามกฎหมาย',
+        ['ผิดกฎหมาย เพราะห้ามเรียกดอกเบี้ยเกินร้อยละ 15 ต่อปี','ส่วนดอกเบี้ยที่เกินเพดาน 15% ต่อปีตกเป็นโมฆะ'],
+        ['ถูกต้องตามกฎหมาย เพราะทั้งสองฝ่ายตกลงยินยอมกันแล้ว','แม้ตกลงกันเองก็ไม่สามารถเรียกเกินเพดานที่กฎหมายกำหนดได้'],
+        ['ผิดกฎหมาย เพราะห้ามเรียกดอกเบี้ยเกินร้อยละ 7 ต่อปี','ร้อยละ 7 คืออัตรา VAT ไม่ใช่เพดานดอกเบี้ยเงินกู้'],
+        ['ถูกต้องตามกฎหมาย หากทำสัญญาเป็นลายลักษณ์อักษรต่อหน้าพยาน','สัญญาเกินอัตราดอกเบี้ยที่กฎหมายกำหนดก็ยังผิดกฎหมาย'],
+        'ยอมแค่ไหนก็ห้ามเกิน 15% ต่อปี!',
+        '20% เกินเพดาน 15%'),
+      Q(54,'E','ปานกลาง','นางสาวมินตรามีเงินได้สุทธิทั้งปี 145,000 บาท ข้อใดกล่าวถึงภาระภาษีเงินได้บุคคลธรรมดาได้ถูกต้อง',
+        ['ได้รับยกเว้นไม่ต้องเสียภาษี เพราะเงินได้สุทธิไม่เกิน 150,000 บาท','เกณฑ์ยกเว้นภาษีเงินได้บุคคลธรรมดาอยู่ที่ 150,000 บาทแรก'],
+        ['ต้องเสียภาษีในอัตราร้อยละ 7 จากรายได้ทั้งหมด','ร้อยละ 7 คือภาษีมูลค่าเพิ่ม ไม่ใช่ภาษีเงินได้'],
+        ['ต้องเสียภาษีร้อยละ 15 เช่นเดียวกับอัตราดอกเบี้ยกู้ยืม','นำตัวเลขดอกเบี้ยกู้ยืมมาปนกับภาษีเงินได้'],
+        ['ต้องเสียภาษีทันทีที่มีรายได้เกิน 100,000 บาทต่อปี','เกณฑ์ยกเว้นที่ถูกต้องคือ 150,000 บาท'],
+        'เงินได้สุทธิ ≤ 150,000 บาท = ยกเว้นภาษี 0 บาท',
+        '145,000 เทียบกับเกณฑ์ 150,000'),
+      Q(55,'E','ง่าย','ข้อใดเป็นข้อดีหรือเหตุผลสำคัญของการทำบัตรประจำตัวประชาชนเมื่ออายุ 7 ปี (อายุบัตร 8 ปี)',
+        ['ใช้ยืนยันตัวบุคคลและเป็นหลักฐานสำคัญทางกฎหมายในการติดต่อราชการและรับสิทธิพลเมือง','ช่วยระบุตัวตนและป้องกันการสวมสิทธิได้อย่างถูกต้อง'],
+        ['เพื่อใช้สำหรับเปิดบัญชีซื้อขายหุ้นและกู้ยืมเงินแทนผู้ปกครอง','เด็ก 7 ปี ยังไม่บรรลุนิติภาวะ จึงทำนิติกรรมใหญ่เองไม่ได้'],
+        ['เพื่อใช้เป็นใบอนุญาตขับขี่รถยนต์ส่วนบุคคลทั่วประเทศ','ไม่ใช่ใบขับขี่และเด็กยังขับรถไม่ได้'],
+        ['เพื่อเริ่มเสียภาษีเงินได้บุคคลธรรมดาในอัตราร้อยละ 7','ไม่เกี่ยวกับการเสียภาษี และ 7% คือ VAT'],
+        'บัตร ปชช. = ยืนยันตัวตน ใช้รับสิทธิและติดต่อราชการ',
+        'ประโยชน์หลักของบัตรประชาชน'),
+
+      // === หมวด F: กฎหมายอาญาและทรัพย์สิน (10 ข้อ) ===
+      Q(26,'F','ง่าย','ข้อใดกล่าวถึงโทษทางอาญาและความผิดลหุโทษได้อย่างถูกต้องตามกฎหมาย',
+        ['โทษสูงสุดคือประหารชีวิต ต่ำสุดคือปรับ และลหุโทษจำคุกไม่เกิน 1 เดือน ปรับไม่เกิน 10,000 บาท','ตรงตามหลักสูตรในบทเรียนและช็อตโน้ต'],
+        ['โทษสูงสุดคือจำคุกตลอดชีวิต ต่ำสุดคือริบทรัพย์ และลหุโทษจำคุกไม่เกิน 6 เดือน ปรับไม่เกิน 20,000 บาท','ตัวเลขและโทษสูงสุดคลาดเคลื่อน'],
+        ['โทษสูงสุดคือประหารชีวิต ต่ำสุดคือคุมขัง และลหุโทษจำคุกไม่เกิน 3 เดือน ปรับไม่เกิน 50,000 บาท','เกณฑ์ลหุโทษคือ 1 เดือน 10,000 บาท'],
+        ['โทษสูงสุดคือจำคุกตลอดชีวิต ต่ำสุดคือปรับ และลหุโทษจำคุกไม่เกิน 1 ปี ปรับไม่เกิน 100,000 บาท','โทษสูงสุดคือประหารชีวิตและลหุโทษเบากว่านั้นมาก'],
+        'สูงสุด = ประหารชีวิต | ต่ำสุด = ปรับ | ลหุโทษ = 1 เดือน / 10,000 บ.',
+        'ลหุโทษ = 1 เดือน และ 10,000 บาท'),
+      Q(27,'F','ง่าย','นายก้องขอยืมโทรศัพท์มือถือของเพื่อนไปใช้งาน แต่ภายหลังกลับนำไปขายและไม่ยอมคืนให้เพื่อน จัดเป็นความผิดฐานใด',
+        ['ฐานยักยอกทรัพย์ เพราะเบียดบังทรัพย์ที่อยู่ในความครอบครองของตนอยู่แล้ว','ทรัพย์อยู่กับตัวโดยชอบจากการยืม/ฝาก แล้วไม่คืน'],
+        ['ฐานลักทรัพย์ เพราะแอบนำสิ่งของของผู้อื่นไปเป็นของตนโดยเจ้าของไม่รู้ตัว','ลักทรัพย์คือแอบเอาไปตั้งแต่แรก'],
+        ['ฐานวิ่งราวทรัพย์ เพราะเป็นการฉกฉวยทรัพย์สินไปซึ่งหน้าด้วยตัวคนเดียว','ต้องเป็นการฉกต่อหน้าต่อตา'],
+        ['ฐานชิงทรัพย์ เพราะมีการทำลายความไว้วางใจของเพื่อนจนเกิดความเสียหาย','ชิงทรัพย์ต้องมีการใช้กำลังประทุษร้ายร่างกาย'],
+        'ยืม/ฝากแล้วไม่คืน = เบียดบังทรัพย์ = ยักยอกทรัพย์',
+        'คำสำคัญคือ "ขอยืม...ไม่ยอมคืน"'),
+      Q(28,'F','ปานกลาง','คนร้ายจำนวน 2 คนขี่รถจักรยานยนต์เข้ามาผลักผู้เสียหายจนล้มบาดเจ็บแล้วกระชากกระเป๋าไป จัดเป็นความผิดฐานใด',
+        ['ฐานชิงทรัพย์ เพราะร่วมกันเอาทรัพย์สินโดยมีการทำร้ายร่างกายผู้เสียหาย','ใช้กำลังประทุษร้ายร่างกายและไม่ถึง 3 คน จัดเป็นชิงทรัพย์'],
+        ['ฐานปล้นทรัพย์ เพราะมีคนร้ายร่วมมือกันกระทำความผิดมากกว่าหนึ่งคนขึ้นไป','ปล้นทรัพย์ต้อง 3 คนขึ้นไปเท่านั้น'],
+        ['ฐานวิ่งราวทรัพย์ เพราะเป็นการฉกฉวยกระเป๋าไปต่อหน้าต่อตาอย่างรวดเร็ว','มีทำร้ายร่างกายจึงยกระดับเป็นชิงทรัพย์'],
+        ['ฐานลักทรัพย์ เพราะกระทำการโดยไม่ได้รับอนุญาตจากเจ้าของกระเป๋าใบนั้น','ลักทรัพย์ไม่ใช้กำลังทำร้ายร่างกาย'],
+        '2 คน + ทำร้ายร่างกาย = ชิงทรัพย์ | 3 คนขึ้นไป = ปล้นทรัพย์',
+        'นับจำนวนคน (2) + ดูว่าทำร้ายร่างกายไหม'),
+      Q(29,'F','ปานกลาง','ข้อใดเป็นการกระทำความผิดที่เข้าองค์ประกอบของความผิดฐานปล้นทรัพย์อย่างครบถ้วน',
+        ['คนร้าย 3 คนร่วมกันดักทำร้ายเจ้าทรัพย์แล้วชิงนาฬิกาข้อมือหลบหนีไป','ร่วมกันตั้งแต่ 3 คนขึ้นไป + ใช้กำลังประทุษร้าย'],
+        ['คนร้าย 2 คนถืออาวุธเข้ามาข่มขู่และผลักผู้เสียหายเพื่อแย่งกระเป๋าเงิน','มาแค่ 2 คนเป็นชิงทรัพย์'],
+        ['คนร้าย 1 คนวิ่งเข้ามาฉกสร้อยคอทองคำของผู้เสียหายแล้วรีบวิ่งหนีไปทันที','คนเดียวฉกซึ่งหน้าเป็นวิ่งราวทรัพย์'],
+        ['คนร้าย 1 คนแอบงัดหน้าต่างเข้าไปขโมยโทรทัศน์ขณะที่เจ้าของบ้านหลับสนิท','แอบเอาโดยไม่ทำร้ายเป็นลักทรัพย์'],
+        'นับจำนวนคน: 1 ฉก = วิ่งราว | 2 ตี = ชิง | 3+ ตี = ปล้น',
+        'ปล้นทรัพย์ต้อง 3 คนขึ้นไปเท่านั้น'),
+      Q(30,'F','ง่าย','การกระทำของบุคคลในข้อใดจัดเป็นความผิดฐานวิ่งราวทรัพย์ตามกฎหมายอาญา',
+        ['คนร้ายคนเดียวฉกฉวยถุงเงินจากมือแม่ค้าซึ่งหน้าแล้วรีบวิ่งหลบหนีไป','ฉกฉวยต่อหน้าต่อตาโดยคนเดียว จัดเป็นวิ่งราวทรัพย์'],
+        ['คนร้ายแอบหยิบกระเป๋าตังค์ของเพื่อนตอนที่เพื่อนเดินออกไปเข้าห้องน้ำ','แอบเอาตอนไม่รู้ตัวเป็นลักทรัพย์'],
+        ['เพื่อนบ้านฝากกุญแจรถไว้แต่ผู้รับฝากแอบนำรถไปจำนำเพื่อเอาเงินมาใช้','เบียดบังทรัพย์ที่ครอบครองเป็นยักยอกทรัพย์'],
+        ['กลุ่มวัยรุ่น 4 คนร่วมกันชกต่อยผู้เสียหายแล้วบังคับเอารถจักรยานยนต์ไป','3 คนขึ้นไป+ทำร้ายเป็นปล้นทรัพย์'],
+        'แอบ = ลัก | ฉกซึ่งหน้า(1คน) = วิ่งราว | ยืมไม่คืน = ยักยอก',
+        'มองหาคำว่า "ฉกฉวยซึ่งหน้า" และคนเดียว'),
+      Q(56,'F','ปานกลาง','เด็กชายต้นอายุ 11 ปีบริบูรณ์ แอบหยิบขนมในร้านค้าไปโดยไม่ได้จ่ายเงิน ต้องรับโทษทางอาญาหรือไม่',
+        ['ไม่ต้องรับโทษทางอาญา เพราะอายุยังไม่เกิน 12 ปีบริบูรณ์','กฎหมายยกเว้นโทษทางอาญาให้เด็กอายุไม่เกิน 12 ปีบริบูรณ์'],
+        ['ต้องจำคุกทันทีในเรือนจำกลางเช่นเดียวกับผู้ใหญ่','เด็กไม่เกิน 12 ปีไม่ต้องรับโทษจำคุก'],
+        ['ต้องเสียค่าปรับขั้นต่ำ 10,000 บาทเหมือนความผิดลหุโทษ','10,000 บาทเป็นเพดานลหุโทษ ไม่ใช่โทษบังคับของเด็ก 11 ปี'],
+        ['ต้องรับโทษกึ่งหนึ่งของคดีปล้นทรัพย์แม้ไม่ได้ใช้กำลัง','การแอบหยิบไม่ใช้กำลังและเด็กไม่เกิน 12 ปีไม่ต้องรับโทษ'],
+        'เด็กอายุ ≤ 12 ปีบริบูรณ์ ทำผิด = ไม่ต้องรับโทษทางอาญา',
+        'อายุ 11 ปี เทียบกับเกณฑ์ 12 ปี'),
+      Q(57,'F','ง่าย','ผู้ใดกระทำความผิดเล็กน้อยที่มีอัตราโทษจำคุกไม่เกิน 1 เดือน หรือปรับไม่เกิน 10,000 บาท จัดเป็นความผิดประเภทใด',
+        ['ความผิดลหุโทษ ซึ่งเป็นความผิดที่มีอัตราโทษเบามาก','ตรงตามเกณฑ์จำคุกไม่เกิน 1 เดือน หรือปรับไม่เกิน 10,000 บาท'],
+        ['ความผิดฐานปล้นทรัพย์ซึ่งมีโทษประหารชีวิตเป็นหลัก','ปล้นทรัพย์เป็นโทษหนักและต้องมีคนร้าย 3 คนขึ้นไป'],
+        ['ความผิดฐานยักยอกทรัพย์ของทางราชการทั้งหมด','ยักยอกทรัพย์เป็นชื่อฐานความผิดเฉพาะ ไม่ใช่กลุ่มโทษเบา'],
+        ['ความผิดทางแพ่งที่ไม่มีโทษจำคุกเลยแม้แต่วันเดียว','คดีแพ่งเน้นชดใช้ค่าสินไหม ไม่ใช่โทษจำคุกลหุโทษ'],
+        'จำคุกไม่เกิน 1 เดือน ปรับไม่เกิน 10,000 บ. = ลหุโทษ',
+        'ลหุ แปลว่า เบา/เล็กน้อย'),
+      Q(58,'F','ท้าทาย','เพื่อนร่วมห้องนำโน้ตบุ๊กที่เราฝากไว้ไปจำนำ การกระทำนี้ต่างจาก "ลักทรัพย์" อย่างไร',
+        ['เป็นยักยอกทรัพย์ เพราะทรัพย์อยู่กับผู้กระทำผิดโดยความยินยอมของเจ้าของก่อนแล้ว','ต่างจากลักทรัพย์ที่แอบเอาไปตั้งแต่แรกโดยเจ้าของไม่รู้ตัว'],
+        ['เป็นลักทรัพย์ เพราะเจ้าของไม่ได้อนุญาตให้นำโน้ตบุ๊กไปจำนำ','จุดชี้วัดสำคัญคือตอนแรกทรัพย์อยู่ในความครอบครองอย่างถูกต้องจากการฝาก'],
+        ['เป็นชิงทรัพย์ เพราะสร้างความเจ็บช้ำน้ำใจให้แก่เจ้าของอย่างมาก','ชิงทรัพย์ต้องเป็นการใช้กำลังประทุษร้ายร่างกาย'],
+        ['เป็นวิ่งราวทรัพย์ เพราะแอบนำไปขายต่อในเวลากลางวัน','วิ่งราวทรัพย์ต้องฉกฉวยซึ่งหน้าต่อเจ้าของ'],
+        'เริ่มจาก "ฝาก/ยืม/ครอบครองก่อน" = ยักยอก | เริ่มจาก "แอบเอาไปเลย" = ลักทรัพย์',
+        'ดูจุดเริ่มต้นว่าเจ้าของยินยอมให้ฝากไว้ไหม'),
+      Q(59,'F','ท้าทาย','กลุ่มคนร้าย 4 คนร่วมกันข่มขู่และผลักเจ้าทรัพย์ล้มเพื่อชิงทอง เหตุใดจึงเป็น "ปล้นทรัพย์" แทนที่จะเป็น "ชิงทรัพย์"',
+        ['เพราะร่วมกันกระทำความผิดตั้งแต่ 3 คนขึ้นไป พร้อมใช้กำลังประทุษร้าย','องค์ประกอบจำนวนคน 3 คนขึ้นไปยกระดับจากชิงทรัพย์เป็นปล้นทรัพย์'],
+        ['เพราะทรัพย์สินที่ถูกชิงไปเป็นทองคำซึ่งมีมูลค่าสูงมาก','กฎหมายแยกชิงกับปล้นด้วยจำนวนคนร้าย ไม่ใช่มูลค่าทรัพย์'],
+        ['เพราะเหตุการณ์เกิดขึ้นโดยมีการวางแผนล่วงหน้าในเวลากลางคืน','เกณฑ์แยกสำคัญคือจำนวนคนร้ายตั้งแต่ 3 คนขึ้นไป'],
+        ['เพราะเจ้าทรัพย์ไม่ได้รู้จักกับคนร้ายมาก่อนเลย','ไม่ว่าคนรู้จักหรือไม่ก็พิจารณาที่องค์ประกอบจำนวนคนและการใช้กำลัง'],
+        'ตัวตัดระหว่างชิง vs ปล้น = 2 คน (ชิง) vs 3 คนขึ้นไป (ปล้น)',
+        'ดูที่จำนวน "4 คน"'),
+      Q(60,'F','ท้าทาย','ข้อใดคือความแตกต่างที่ชัดเจนที่สุดระหว่าง "วิ่งราวทรัพย์" กับ "ชิงทรัพย์"',
+        ['วิ่งราวทรัพย์เป็นการฉกฉวยซึ่งหน้าไม่ใช้กำลังทำร้าย ส่วนชิงทรัพย์มีการใช้กำลังประทุษร้ายหรือข่มขู่','ความรุนแรง/การใช้กำลังกายคือเส้นแบ่งหลัก'],
+        ['วิ่งราวทรัพย์ต้องเกิดตอนกลางคืน ส่วนชิงทรัพย์เกิดตอนกลางวันเท่านั้น','เกิดขึ้นได้ทั้งกลางวันและกลางคืน'],
+        ['วิ่งราวทรัพย์ต้องมีคนร้าย 3 คน ส่วนชิงทรัพย์มีเพียงคนเดียว','จำนวน 3 คนขึ้นไปคือปล้นทรัพย์ ไม่ใช่วิ่งราวทรัพย์'],
+        ['วิ่งราวทรัพย์เป็นการยืมแล้วไม่คืน ส่วนชิงทรัพย์เป็นการแอบหยิบ','ยืมไม่คืนคือยักยอกทรัพย์ แอบหยิบคือลักทรัพย์'],
+        'ฉกหนีไว = วิ่งราว | ตี/ผลัก/ข่มขู่ = ชิง',
+        'ดูว่ามีการใช้กำลังทำร้ายหรือข่มขู่หรือไม่'),
+    ];
+
+    /* =====================================================================
+       2. CHEAT SHEET NOTES & 30 FLASHCARDS
+       ===================================================================== */
+    const CHEAT_NOTES = [
+      {
+        title: '⚖️ ตารางเทียบคดีทรัพย์สิน 5 ฐาน',
+        cat: 'F',
+        html: `<table class="royal-table">
+          <thead><tr><th>ฐานความผิด</th><th>ลักษณะสำคัญ</th><th>จำนวนคน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ลักทรัพย์</strong></td><td>แอบเอาไปโดยเจ้าของไม่รู้ตัว</td><td>1+ (ไม่ทำร้าย)</td></tr>
+            <tr><td><strong>ยักยอกทรัพย์</strong></td><td>ยืม/ฝาก ครอบครองก่อนแล้วไม่คืน</td><td>เบียดบังทรัพย์</td></tr>
+            <tr><td><strong>วิ่งราวทรัพย์</strong></td><td>ฉกฉวยซึ่งหน้า ไม่ทำร้ายร่างกาย</td><td>1 คน</td></tr>
+            <tr><td><strong>ชิงทรัพย์</strong></td><td>เอาทรัพย์ + ใช้กำลังทำร้าย/ข่มขู่</td><td>1–2 คน</td></tr>
+            <tr><td><strong>ปล้นทรัพย์</strong></td><td>เอาทรัพย์ + ใช้กำลังทำร้าย/ข่มขู่</td><td><strong>3 คนขึ้นไป</strong></td></tr>
+          </tbody></table>`
+      },
+      {
+        title: '🪙 แผงตัวเลขทองคำกฎหมายแพ่ง อาญา & ภาษี',
+        cat: 'E',
+        html: `<ul style="margin:0; padding-left:18px; line-height:1.85; font-size:0.93rem;">
+          <li><strong>บิดาแห่งกฎหมายไทย:</strong> กรมหลวงราชบุรีดิเรกฤทธิ์</li>
+          <li><strong>บัตรประชาชน:</strong> เริ่มทำอายุ <strong>7 ปี</strong> | อายุบัตร <strong>8 ปี</strong></li>
+          <li><strong>เด็กไม่ต้องรับโทษทางอาญา:</strong> อายุไม่เกิน <strong>12 ปีบริบูรณ์</strong></li>
+          <li><strong>ดอกเบี้ยเงินกู้:</strong> ห้ามเกิน <strong>15% ต่อปี</strong></li>
+          <li><strong>สมรส (พ่อแม่ยินยอม):</strong> อายุ <strong>18 ปี</strong></li>
+          <li><strong>รับบุตรบุญธรรม:</strong> ผู้รับ ≥ <strong>25 ปี</strong> และห่างเด็ก ≥ <strong>15 ปี</strong></li>
+          <li><strong>ภาษีเงินได้บุคคลธรรมดา:</strong> ยกเว้นเงินได้สุทธิไม่เกิน <strong>150,000 บาท</strong></li>
+          <li><strong>ภาษีทางอ้อม:</strong> VAT <strong>7%</strong> (เก็บจากการซื้อสินค้า/บริการ)</li>
+          <li><strong>ความผิดลหุโทษ:</strong> จำคุกไม่เกิน <strong>1 เดือน</strong> / ปรับไม่เกิน <strong>10,000 บาท</strong></li>
+          <li><strong>โทษทางอาญา:</strong> สูงสุด <strong>ประหารชีวิต</strong> | ต่ำสุด <strong>ปรับ</strong></li>
+        </ul>`
+      },
+      {
+        title: '🎭 เทียบวิถีประชา vs จารีต vs กฎหมาย & คติธรรม/เนติธรรม',
+        cat: 'C',
+        html: `<table class="royal-table">
+          <thead><tr><th>หัวข้อ</th><th>ความหมาย / ตัวอย่าง</th><th>บทลงโทษ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>วิถีประชา</strong></td><td>มารยาท แซงคิว ไหว้ แต่งกายเข้าวัด</td><td>ตำหนิ / มองไม่ดี</td></tr>
+            <tr><td><strong>จารีต</strong></td><td>ศีลธรรม เป็นชู้ ทำร้ายพ่อแม่</td><td>ประณามว่าชั่วช้า</td></tr>
+            <tr><td><strong>กฎหมาย</strong></td><td>ข้อบังคับจากรัฐ ลายลักษณ์อักษร</td><td>ปรับ / จำคุก / ประหาร</td></tr>
+            <tr><td><strong>คติธรรม</strong></td><td>ความเชื่อ คุณธรรม ทำด้วยใจ (อวัตถุ)</td><td>ทางจิตใจ</td></tr>
+            <tr><td><strong>เนติธรรม</strong></td><td>กฎหมาย ข้อบังคับ (อวัตถุ)</td><td>บังคับตามรัฐ</td></tr>
+          </tbody></table>`
+      },
+      {
+        title: '🤝 ความสัมพันธ์ปฐมภูมิ vs ทุติยภูมิ & สถานภาพ',
+        cat: 'A',
+        html: `<ul style="margin:0; padding-left:18px; line-height:1.85; font-size:0.93rem;">
+          <li><strong>ปฐมภูมิ:</strong> ใกล้ชิดสนิทสนม ไม่เป็นทางการ (พ่อแม่ พี่น้อง ญาติ เพื่อนสนิท)</li>
+          <li><strong>ทุติยภูมิ:</strong> บทบาทหน้าที่ เป้าหมายเฉพาะ (เพื่อนร่วมงาน ข้าราชการ ผู้ซื้อ-ผู้ขาย)</li>
+          <li><strong>สถานภาพโดยกำเนิด:</strong> ติดตัวมาแต่เกิด เลือกไม่ได้ (เพศ สัญชาติโดยกำเนิด พ่อแม่ลูกปู่ย่า)</li>
+          <li><strong>สถานภาพสัมฤทธิ์:</strong> ได้มาภายหลังจากการเรียน/แข่งขัน (นักเรียน ครู ข้าราชการ)</li>
+          <li><strong>บทบาท:</strong> หน้าที่ที่ต้องปฏิบัติตามสถานภาพ • <strong>ขัดแย้งทางบทบาท:</strong> สองหน้าที่ชนกันพร้อมกัน</li>
+        </ul>`
+      },
+      {
+        title: '🏛️ แผนที่ 7 สถาบันทางสังคม (ชี้จุดออกสอบ)',
+        cat: 'B',
+        html: `<ul style="margin:0; padding-left:18px; line-height:1.85; font-size:0.93rem;">
+          <li><strong>ครอบครัว:</strong> เพิ่มสมาชิกใหม่ เลี้ยงดู ขัดเกลาอย่างไม่เป็นทางการ</li>
+          <li><strong>การศึกษา:</strong> ขัดเกลาอย่างเป็นทางการ หลักสูตร วิชาการ อาชีพ</li>
+          <li><strong>ศาสนา:</strong> ยึดเหนี่ยวจิตใจ บุญบาป ศีลธรรม พิธีกรรม</li>
+          <li><strong>เศรษฐกิจ:</strong> ผลิต บริโภค ซื้อขาย แลกเปลี่ยน ธนาคาร</li>
+          <li><strong>การเมืองการปกครอง:</strong> ออกกฎหมาย รัฐบาล ศาล เลือกตั้ง</li>
+          <li><strong>นันทนาการ:</strong> กีฬา ดนตรี ท่องเที่ยว ใช้เวลาว่าง</li>
+          <li><strong>สื่อสารมวลชน:</strong> รายงานข่าว โทรทัศน์ วิทยุ สื่อออนไลน์</li>
+        </ul>`
+      },
+      {
+        title: '🕊️ สิทธิมนุษยชน & กีฬาต่างประเทศ',
+        cat: 'D',
+        html: `<ul style="margin:0; padding-left:18px; line-height:1.85; font-size:0.93rem;">
+          <li><strong>หัวใจสิทธิมนุษยชน:</strong> เท่าเทียมกัน + ศักดิ์ศรีความเป็นมนุษย์</li>
+          <li><strong>10 ธันวาคม:</strong> วันสิทธิมนุษยชนโลก & วันรัฐธรรมนูญไทย</li>
+          <li><strong>สิทธิเด็ก 4 ประการ (UNCRC):</strong> อยู่รอด • คุ้มครอง • พัฒนา • มีส่วนร่วม</li>
+          <li><strong>องค์กรคุ้มครองเด็กโลก:</strong> UNICEF (ยูนิเซฟ)</li>
+          <li><strong>องค์กรตรวจสิทธิในไทย:</strong> กสม. (คณะกรรมการสิทธิมนุษยชนแห่งชาติ)</li>
+          <li><strong>กีฬาต่างประเทศ:</strong> เกาหลีใต้ = <strong>เทควันโด</strong> | ญี่ปุ่น = <strong>ยูโด/ซูโม่</strong> | จีน = <strong>กังฟู</strong></li>
+        </ul>`
+      }
+    ];
+
+    const FLASHCARDS = [
+      { cat:'A', f:'ความสัมพันธ์แบบปฐมภูมิคืออะไร?', b:'ใกล้ชิดสนิทสนม ไม่เป็นทางการ เช่น พ่อแม่ ญาติ เพื่อนสนิท' },
+      { cat:'A', f:'ความสัมพันธ์แบบทุติยภูมิคืออะไร?', b:'เน้นบทบาทหน้าที่ เป้าหมายเฉพาะ เช่น เพื่อนร่วมงาน ผู้ซื้อ-ผู้ขาย' },
+      { cat:'A', f:'สถานภาพโดยกำเนิด ยกตัวอย่าง?', b:'เพศกำเนิด บุตร พี่น้อง ปู่ย่า สัญชาติโดยกำเนิด' },
+      { cat:'A', f:'สถานภาพสัมฤทธิ์คืออะไร?', b:'สถานภาพที่ได้มาภายหลังจากการเรียนหรือแข่งขัน เช่น นักเรียน ครู ข้าราชการ' },
+      { cat:'A', f:'ความขัดแย้งทางบทบาท (Role Conflict)?', b:'มีสองสถานภาพที่เรียกร้องหน้าที่ชนกันในเวลาเดียวกัน เช่น หมอที่ลูกป่วย' },
+      { cat:'B', f:'หน้าที่เฉพาะของสถาบันครอบครัว?', b:'ให้กำเนิด/เพิ่มสมาชิกใหม่ และขัดเกลาทางสังคมอย่างไม่เป็นทางการ' },
+      { cat:'B', f:'สถาบันที่ขัดเกลาทางสังคมอย่างเป็นทางการ?', b:'สถาบันการศึกษา (โรงเรียน วิทยาลัย มหาวิทยาลัย)' },
+      { cat:'B', f:'กีฬา ดนตรี ท่องเที่ยว จัดเป็นสถาบันใด?', b:'สถาบันนันทนาการ' },
+      { cat:'B', f:'โทรทัศน์ วิทยุ ข่าวเตือนภัย = สถาบันใด?', b:'สถาบันสื่อสารมวลชน' },
+      { cat:'B', f:'ออกกฎหมาย ศาล เลือกตั้ง = สถาบันใด?', b:'สถาบันการเมืองการปกครอง' },
+      { cat:'C', f:'วิถีประชาคืออะไร?', b:'มารยาททางสังคม เช่น แซงคิว ไหว้ แต่งกายเข้าวัด (ฝ่าฝืนแค่ตำหนิ)' },
+      { cat:'C', f:'จารีตคืออะไร?', b:'ศีลธรรมสำคัญ เช่น ห้ามเป็นชู้ ห้ามทำร้ายพ่อแม่ (ฝ่าฝืนถูกประณามว่าชั่วช้า)' },
+      { cat:'C', f:'คติธรรม vs เนติธรรม ต่างกันอย่างไร?', b:'คติธรรม = ทำด้วยใจ/คุณธรรม | เนติธรรม = กฎหมาย/ข้อบังคับ' },
+      { cat:'C', f:'เทควันโด มาจากประเทศใด?', b:'ประเทศเกาหลีใต้' },
+      { cat:'C', f:'ยูโด / ซูโม่ และ กังฟู มาจากประเทศใด?', b:'ยูโด/ซูโม่ = ญี่ปุ่น | กังฟู = จีน' },
+      { cat:'D', f:'หัวใจสำคัญของสิทธิมนุษยชน?', b:'ความเท่าเทียมกัน และศักดิ์ศรีความเป็นมนุษย์' },
+      { cat:'D', f:'10 ธันวาคม คือวันสำคัญใดบ้าง?', b:'วันสิทธิมนุษยชนโลก และ วันรัฐธรรมนูญไทย' },
+      { cat:'D', f:'องค์กร UN ที่คุ้มครองสิทธิเด็ก?', b:'UNICEF (ยูนิเซฟ)' },
+      { cat:'D', f:'สิทธิเด็ก 4 ประการ มีอะไรบ้าง?', b:'อยู่รอด • คุ้มครอง • พัฒนา • มีส่วนร่วม' },
+      { cat:'D', f:'หน่วยงานไทยที่ตรวจการละเมิดสิทธิมนุษยชน?', b:'กสม. (คณะกรรมการสิทธิมนุษยชนแห่งชาติ)' },
+      { cat:'E', f:'บิดาแห่งกฎหมายไทยคือใคร?', b:'พระเจ้าบรมวงศ์เธอ กรมหลวงราชบุรีดิเรกฤทธิ์' },
+      { cat:'E', f:'บัตรประชาชน เริ่มทำอายุเท่าใด / อายุกี่ปี?', b:'เริ่มทำอายุ 7 ปี • อายุบัตร 8 ปี' },
+      { cat:'E', f:'สินส่วนตัว vs สินสมรส แบ่งที่ตรงไหน?', b:'เส้นแบ่งคือ "จดทะเบียนสมรส" (ก่อน=ส่วนตัว / หลัง=สินสมรส)' },
+      { cat:'E', f:'อายุสมรส(พ่อแม่ยินยอม) & รับบุตรบุญธรรม?', b:'สมรส 18 ปี • รับบุตรบุญธรรม ผู้รับ ≥ 25 ปี และห่าง ≥ 15 ปี' },
+      { cat:'E', f:'เพดานดอกเบี้ยเงินกู้ & เกณฑ์ยกเว้นภาษีเงินได้?', b:'ดอกเบี้ย ≤ 15% ต่อปี • ยกเว้นเงินได้สุทธิ ≤ 150,000 บาท' },
+      { cat:'F', f:'โทษทางอาญาสูงสุด และต่ำสุด?', b:'สูงสุด = ประหารชีวิต • ต่ำสุด = ปรับ' },
+      { cat:'F', f:'ความผิดลหุโทษ มีโทษไม่เกินเท่าใด?', b:'จำคุกไม่เกิน 1 เดือน หรือปรับไม่เกิน 10,000 บาท' },
+      { cat:'F', f:'เด็กอายุไม่เกินกี่ปีบริบูรณ์ไม่ต้องรับโทษอาญา?', b:'ไม่เกิน 12 ปีบริบูรณ์' },
+      { cat:'F', f:'ลักทรัพย์ vs ยักยอกทรัพย์ ต่างกันอย่างไร?', b:'ลัก = แอบเอาไป | ยักยอก = ยืม/ฝากแล้วไม่คืน' },
+      { cat:'F', f:'วิ่งราว vs ชิงทรัพย์ vs ปล้นทรัพย์?', b:'วิ่งราว = 1 คนฉกซึ่งหน้า | ชิง = 1–2 คนทำร้าย | ปล้น = 3+ คนทำร้าย' },
+    ];
+
+    /* =====================================================================
+       3. STORAGE, STATE & HELPERS
+       ===================================================================== */
+    const STORAGE_KEY = 'royal_exam_social_m4_v1';
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: 'dark',
+        sound: true,
+        motion: true,
+        playerName: '',
+        bestPercent: 0,
+        attempts: 0,
+        wrongIds: [],
+        bookmarkedIds: [],
+        history: [],
+        flashMastered: []
+      };
+    }
+    let store = loadStore();
+    function saveStore() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[s]));
+    }
+    function toThaiDigits(num) {
+      return String(num).replace(/\d/g, d => '๐๑๒๓๔๕๖๗๘๙'[d]);
+    }
+    function fisherYates(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function getRank(pct) {
+      return RANKS.find(r => pct >= r.min) || RANKS[RANKS.length - 1];
+    }
+    function getCat(id) { return CATEGORIES.find(c => c.id === id) || CATEGORIES[0]; }
+
+    /* =====================================================================
+       4. WEB AUDIO API — THAI PENTATONIC CHIMES, DRUM & GONG
+       ===================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!store.sound) return null;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+    function playTone(freq, duration = 0.25, type = 'sine', gainVal = 0.08, delay = 0) {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now); osc.stop(now + duration + 0.03);
+    }
+    function sfxCorrect() { playTone(523.25, 0.22, 'triangle', 0.09, 0); playTone(659.25, 0.24, 'triangle', 0.08, 0.07); playTone(783.99, 0.35, 'sine', 0.07, 0.14); }
+    function sfxWrong() { playTone(160, 0.22, 'sine', 0.11, 0); playTone(120, 0.32, 'triangle', 0.09, 0.08); }
+    function sfxGong() { playTone(196, 1.3, 'sine', 0.12, 0); playTone(392, 1.0, 'triangle', 0.06, 0.02); playTone(587.33, 0.85, 'sine', 0.04, 0.05); }
+    function sfxFlip() { playTone(440, 0.08, 'sine', 0.04, 0); }
+
+    /* =====================================================================
+       5. AMBIENT GOLD EMBERS & LOTUS PETALS + CONFETTI CANVAS
+       ===================================================================== */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const actx = ambientCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cctx = confettiCanvas.getContext('2d');
+    let particles = [], confetti = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = confettiCanvas.width = window.innerWidth;
+      ambientCanvas.height = confettiCanvas.height = window.innerHeight;
+    }
+    function initParticles() {
+      particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.5 + 1.2,
+        vy: -(Math.random() * 0.35 + 0.12),
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.5 + 0.2,
+        type: Math.random() > 0.72 ? 'petal' : 'ember'
+      }));
+    }
+    function animateAmbient() {
+      actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (store.motion && !reduced) {
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        particles.forEach(p => {
+          p.y += p.vy; p.x += p.vx;
+          if (p.y < -10) { p.y = ambientCanvas.height + 10; p.x = Math.random() * ambientCanvas.width; }
+          actx.save();
+          actx.globalAlpha = isDark ? p.a : p.a * 0.55;
+          if (p.type === 'ember') {
+            actx.fillStyle = isDark ? '#E6C973' : '#B8860B';
+            actx.beginPath(); actx.arc(p.x, p.y, p.r, 0, Math.PI * 2); actx.fill();
+          } else {
+            actx.fillStyle = isDark ? '#E8A798' : '#C47D6E';
+            actx.translate(p.x, p.y); actx.rotate(p.y * 0.01);
+            actx.beginPath(); actx.ellipse(0, 0, p.r * 2.2, p.r, 0, 0, Math.PI * 2); actx.fill();
+          }
+          actx.restore();
+        });
+      }
+      // Confetti loop
+      if (confetti.length) {
+        cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confetti = confetti.filter(c => c.y < confettiCanvas.height + 30 && c.life > 0);
+        confetti.forEach(c => {
+          c.x += c.vx; c.y += c.vy; c.vy += 0.08; c.rot += c.vr; c.life -= 1;
+          cctx.save(); cctx.translate(c.x, c.y); cctx.rotate(c.rot);
+          cctx.fillStyle = c.color; cctx.globalAlpha = Math.min(1, c.life / 40);
+          cctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); cctx.restore();
+        });
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+    function launchConfetti() {
+      const colors = ['#E6C973', '#F5DF98', '#B83333', '#E8A798', '#388E68'];
+      confetti = Array.from({ length: 110 }, () => ({
+        x: Math.random() * window.innerWidth, y: -20 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 4, vy: Math.random() * 3 + 2,
+        w: Math.random() * 9 + 5, h: Math.random() * 6 + 4,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)], life: 220
+      }));
+    }
+
+    /* =====================================================================
+       6. THEME, SOUND, MOTION, TABS & MODAL
+       ===================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', store.theme);
+      document.getElementById('themeToggleBtn').textContent = store.theme === 'dark' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      store.theme = store.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); saveStore();
+    }
+    function syncSoundUI() {
+      document.getElementById('soundToggleBtn').textContent = store.sound ? '🔔' : '🔕';
+      document.getElementById('soundToggleBtn').classList.toggle('active', store.sound);
+      const t = document.getElementById('examSoundToggle'); if (t) t.checked = store.sound;
+    }
+    function toggleSound() { store.sound = !store.sound; syncSoundUI(); saveStore(); if (store.sound) sfxFlip(); }
+    function syncSoundFromToggle(val) { store.sound = val; syncSoundUI(); saveStore(); }
+    function toggleMotion() {
+      store.motion = !store.motion;
+      document.getElementById('motionToggleBtn').classList.toggle('active', store.motion);
+      saveStore();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + tabId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      if (tabId === 'exam-hub') renderHubStats();
+      if (tabId === 'notes') filterNotes(document.getElementById('noteSearchInput').value || '');
+      if (tabId === 'flashcards') renderFlashcard();
+      if (tabId === 'archive') renderArchive();
+      if (tabId === 'history') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let modalCallback = null;
+    function openModal(title, body, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      modalCallback = onConfirm;
+      document.getElementById('customModal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('customModal').classList.remove('open'); modalCallback = null; }
+    document.getElementById('modalConfirmBtn').onclick = () => {
+      if (modalCallback) modalCallback();
+      closeModal();
+    };
+
+    /* =====================================================================
+       7. SETUP HUB LOGIC
+       ===================================================================== */
+    let setupState = {
+      selectedCats: new Set(CATEGORIES.map(c => c.id)),
+      count: 40,
+      mode: 'timed',
+      timerMin: 30
+    };
+
+    function renderHubStats() {
+      const rank = getRank(store.bestPercent);
+      document.getElementById('hubStats').innerHTML = `
+        <div class="stat-pill"><span class="stat-label">คะแนนสูงสุด</span><span class="stat-value">${store.bestPercent}%</span></div>
+        <div class="stat-pill"><span class="stat-label">จำนวนครั้งที่สอบ</span><span class="stat-value">${store.attempts}</span></div>
+        <div class="stat-pill"><span class="stat-label">ยศปัจจุบัน</span><span class="stat-value" style="font-size:1rem;">${rank.badge} ${escapeHtml(rank.title)}</span></div>
+        <div class="stat-pill"><span class="stat-label">ข้อพลาดสะสม</span><span class="stat-value">${store.wrongIds.length}</span></div>
+        <div class="stat-pill"><span class="stat-label">ข้อที่คั่นหน้า</span><span class="stat-value">${store.bookmarkedIds.length}</span></div>
+      `;
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = CATEGORIES.map(c => {
+        const selected = setupState.selectedCats.has(c.id);
+        const total = QUESTION_BANK.filter(q => q.category === c.id).length;
+        return `<button class="cat-chip ${selected ? 'selected' : ''}" style="--cat-color:${c.color}" onclick="toggleCategory('${c.id}')">
+          <div class="cat-dot">${c.icon}</div>
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">${c.short}</div>
+            <div class="cat-meta">${total} ข้อ • ${selected ? 'เปิดสอบอยู่' : 'ปิดไว้'}</div>
+          </div>
+        </button>`;
+      }).join('');
+      updateSliderCap();
+    }
+
+    function toggleCategory(id) {
+      if (setupState.selectedCats.has(id)) {
+        if (setupState.selectedCats.size === 1) return; // keep at least 1
+        setupState.selectedCats.delete(id);
+      } else {
+        setupState.selectedCats.add(id);
+      }
+      renderCategoryGrid();
+    }
+    function selectAllCategories() { setupState.selectedCats = new Set(CATEGORIES.map(c => c.id)); renderCategoryGrid(); }
+    function clearCategories() { setupState.selectedCats = new Set(['A']); renderCategoryGrid(); }
+
+    function updateSliderCap() {
+      const available = QUESTION_BANK.filter(q => setupState.selectedCats.has(q.category)).length;
+      const slider = document.getElementById('qCountSlider');
+      const hint = document.getElementById('qCountHint');
+      if (available >= 30) {
+        slider.min = 30; slider.max = Math.min(60, available);
+        if (setupState.count > available) setupState.count = available;
+        if (setupState.count < 30) setupState.count = 30;
+        hint.textContent = `มีข้อสอบพร้อมใช้ ${available} ข้อ จาก ${setupState.selectedCats.size} หมวดที่เปิดไว้ (สุ่มกระจายสมดุล)`;
+      } else {
+        slider.min = Math.min(10, available); slider.max = available;
+        setupState.count = available;
+        hint.textContent = `⚠️ หมวดที่เปิดไว้มีรวม ${available} ข้อ (ไม่ถึง 30 ข้อ) — แนะนำให้เปิดเพิ่มเพื่อให้เลือก 30–60 ข้อได้เต็มที่`;
+      }
+      slider.value = setupState.count;
+      document.getElementById('qCountDisplay').textContent = setupState.count;
+      document.querySelectorAll('#qCountPills .pill-btn').forEach(btn => {
+        const val = Number(btn.dataset.count);
+        btn.disabled = val > available;
+        btn.classList.toggle('active', val === setupState.count);
+      });
+    }
+
+    function setQuestionCount(n) {
+      const available = QUESTION_BANK.filter(q => setupState.selectedCats.has(q.category)).length;
+      setupState.count = Math.min(n, available);
+      updateSliderCap();
+    }
+    function setMode(mode) {
+      setupState.mode = mode;
+      document.querySelectorAll('#modeGrid .mode-card').forEach(c => c.classList.toggle('selected', c.dataset.mode === mode));
+      document.getElementById('timedSettings').style.display = mode === 'timed' ? 'block' : 'none';
+    }
+    function setTimerMin(min) {
+      setupState.timerMin = min;
+      document.querySelectorAll('#timerPills .pill-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.min) === min));
+    }
+
+    /* =====================================================================
+       8. EXAM SESSION ENGINE
+       ===================================================================== */
+    let session = null;
+    let timerInterval = null;
+    let lastSessionSetup = null;
+
+    function buildBalancedQuestions(cats, targetCount) {
+      const catList = Array.from(cats);
+      const pools = {};
+      catList.forEach(c => { pools[c] = fisherYates(QUESTION_BANK.filter(q => q.category === c)); });
+      const chosen = [];
+      let round = 0;
+      while (chosen.length < targetCount) {
+        let added = false;
+        for (const c of catList) {
+          if (pools[c][round] && chosen.length < targetCount) {
+            chosen.push(pools[c][round]); added = true;
+          }
+        }
+        if (!added) break;
+        round++;
+      }
+      return fisherYates(chosen);
+    }
+
+    function startExam(customQuestionList = null, customMode = null) {
+      const shuffleOpts = document.getElementById('shuffleOptionsToggle').checked;
+      const mode = customMode || setupState.mode;
+      const batchReveal = (mode === 'timed') ? document.getElementById('batchRevealToggle').checked : false;
+
+      const rawQuestions = customQuestionList ? fisherYates(customQuestionList) : buildBalancedQuestions(setupState.selectedCats, setupState.count);
+      lastSessionSetup = { cats: new Set(setupState.selectedCats), count: rawQuestions.length, mode };
+
+      const items = rawQuestions.map(q => ({
+        ...q,
+        options: shuffleOpts ? fisherYates(q.options) : [...q.options],
+        selectedIdx: null,
+        revealed: false,
+        hintShown: false,
+        eliminated: []
+      }));
+
+      let totalSec = 0;
+      if (mode === 'timed') {
+        totalSec = setupState.timerMin === 0 ? items.length * 45 : setupState.timerMin * 60;
+      }
+
+      session = {
+        mode, batchReveal, items, idx: 0,
+        startTime: Date.now(), remainingSec: totalSec,
+        streak: 0, lives: 3, fiftyLeft: 3, finished: false
+      };
+
+      clearInterval(timerInterval);
+      if (mode === 'timed') {
+        timerInterval = setInterval(() => {
+          session.remainingSec--;
+          updateTimerBadge();
+          if (session.remainingSec <= 0) finishExam();
+        }, 1000);
+      }
+
+      switchTab('exam-room');
+      renderCurrentQuestion();
+    }
+
+    function updateTimerBadge() {
+      const badge = document.getElementById('examTimerBadge');
+      if (!session || session.mode !== 'timed') { badge.style.display = 'none'; return; }
+      badge.style.display = 'inline-flex';
+      const m = Math.floor(Math.max(0, session.remainingSec) / 60);
+      const s = Math.max(0, session.remainingSec) % 60;
+      badge.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      badge.classList.toggle('warning', session.remainingSec <= 60);
+    }
+
+    function renderCurrentQuestion() {
+      if (!session) return;
+      const item = session.items[session.idx];
+      const cat = getCat(item.category);
+      const n = session.items.length;
+
+      document.getElementById('examCounterBadge').textContent = `ข้อ ${session.idx + 1} / ${n}`;
+      const catBadge = document.getElementById('examCatBadge');
+      catBadge.textContent = `${cat.icon} ${cat.short}`;
+      catBadge.style.color = '#fff'; catBadge.style.background = cat.color;
+      document.getElementById('examDiffBadge').textContent = item.difficulty;
+
+      updateTimerBadge();
+      const streakBadge = document.getElementById('examStreakBadge');
+      streakBadge.style.display = session.streak >= 2 ? 'inline-flex' : 'none';
+      streakBadge.textContent = `🔥 ต่อเนื่อง ${session.streak}`;
+
+      const livesBadge = document.getElementById('examLivesBadge');
+      if (session.mode === 'survival') {
+        livesBadge.style.display = 'inline-flex';
+        livesBadge.textContent = '🪷'.repeat(Math.max(0, session.lives)) || '🥀';
+      } else { livesBadge.style.display = 'none'; }
+
+      const isBm = store.bookmarkedIds.includes(item.id);
+      document.getElementById('bookmarkBtn').textContent = isBm ? '★ คั่นแล้ว' : '☆ คั่นหน้า';
+      document.getElementById('peekNoteBtn').style.display = session.mode === 'practice' ? 'inline-flex' : 'none';
+      document.getElementById('examModeLabel').textContent =
+        session.mode === 'timed' ? (session.batchReveal ? 'โหมดจับเวลา • เฉลยรวบยอด' : 'โหมดจับเวลา • เฉลยทันที') :
+        session.mode === 'practice' ? 'โหมดฝึกซ้อมสบายใจ' : 'โหมดประลองปัญญา (3 ดอกบัว)';
+
+      const answeredCount = session.items.filter(x => x.selectedIdx !== null).length;
+      document.getElementById('examProgressFill').style.width = `${Math.round((answeredCount / n) * 100)}%`;
+
+      document.getElementById('examQuestionText').textContent = item.question;
+
+      const hintBox = document.getElementById('examHintBox');
+      if (item.hintShown) {
+        hintBox.style.display = 'block';
+        hintBox.textContent = `💡 คำใบ้สำนักหลวง: ${item.hint}`;
+      } else { hintBox.style.display = 'none'; }
+
+      const fiftyBtn = document.getElementById('fiftyBtn');
+      fiftyBtn.textContent = `✨ ตัดช้อยส์หลอก (${session.fiftyLeft})`;
+      fiftyBtn.disabled = session.fiftyLeft <= 0 || item.revealed || item.eliminated.length > 0;
+
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+      const optList = document.getElementById('examOptionsList');
+      optList.innerHTML = item.options.map((opt, i) => {
+        let cls = 'option-btn';
+        if (item.eliminated.includes(i)) cls += ' eliminated';
+        if (item.revealed) {
+          if (opt.isCorrect) cls += ' correct';
+          else if (item.selectedIdx === i) cls += ' wrong';
+        } else if (item.selectedIdx === i) {
+          cls += ' selected';
+        }
+        return `<button class="${cls}" ${item.revealed ? 'disabled' : ''} onclick="selectOption(${i})">
+          <span class="option-letter">${letters[i]}</span>
+          <span>${escapeHtml(opt.text)}</span>
+        </button>`;
+      }).join('');
+
+      // Feedback box
+      const fb = document.getElementById('examFeedbackContainer');
+      if (item.revealed) {
+        const chosen = item.options[item.selectedIdx];
+        const correctOpt = item.options.find(o => o.isCorrect);
+        const isOk = chosen && chosen.isCorrect;
+        const msg = isOk ? PRAISE_LINES[item.id % PRAISE_LINES.length] : ENCOURAGE_LINES[item.id % ENCOURAGE_LINES.length];
+        const distractors = item.options.filter(o => !o.isCorrect);
+        fb.innerHTML = `<div class="feedback-box ${isOk ? 'is-correct' : 'is-wrong'}">
+          <div class="font-serif" style="font-weight:700; font-size:1.05rem; color:${isOk ? 'var(--jade)' : 'var(--danger)'};">
+            ${isOk ? '✓ ถูกต้อง! ' : '✕ ยังไม่ถูก! '}${msg}
+          </div>
+          <div class="text-sm mt-2"><strong>เหตุผลที่ถูก:</strong> ${escapeHtml(correctOpt.reason)}</div>
+          <ul class="distractor-list">
+            ${distractors.map(d => `<li><strong>${escapeHtml(d.text.slice(0, 42))}${d.text.length > 42 ? '…' : ''}:</strong> ${escapeHtml(d.reason)}</li>`).join('')}
+          </ul>
+          <div class="tip-box">💡 <strong>ช็อตโน้ตวิธีจำ:</strong> ${escapeHtml(item.tip)}</div>
+        </div>`;
+      } else {
+        fb.innerHTML = '';
+      }
+
+      document.getElementById('prevBtn').disabled = session.idx === 0;
+      const isLast = session.idx === n - 1;
+      document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-flex';
+      document.getElementById('submitExamBtn').style.display = (isLast || session.batchReveal) ? 'inline-flex' : 'none';
+    }
+
+    function selectOption(idx) {
+      if (!session) return;
+      const item = session.items[session.idx];
+      if (item.revealed) return;
+      item.selectedIdx = idx;
+
+      if (!session.batchReveal) {
+        item.revealed = true;
+        const isOk = item.options[idx].isCorrect;
+        if (isOk) {
+          sfxCorrect();
+          session.streak++;
+          if (session.streak > 0 && session.streak % 5 === 0) sfxGong();
+        } else {
+          sfxWrong();
+          session.streak = 0;
+          addWrongId(item.id);
+          if (session.mode === 'survival') {
+            session.lives--;
+            if (session.lives <= 0) {
+              renderCurrentQuestion();
+              setTimeout(() => finishExam(), 850);
+              return;
+            }
+          }
+        }
+      } else {
+        sfxFlip();
+      }
+      renderCurrentQuestion();
+    }
+
+    function revealHint() {
+      if (!session) return;
+      session.items[session.idx].hintShown = true;
+      sfxFlip();
+      renderCurrentQuestion();
+    }
+
+    function useFiftyFifty() {
+      if (!session || session.fiftyLeft <= 0) return;
+      const item = session.items[session.idx];
+      if (item.revealed || item.eliminated.length > 0) return;
+      const wrongIndices = item.options.map((o, i) => o.isCorrect ? -1 : i).filter(i => i >= 0);
+      item.eliminated = fisherYates(wrongIndices).slice(0, 2);
+      session.fiftyLeft--;
+      sfxFlip();
+      renderCurrentQuestion();
+    }
+
+    function goQuestion(delta) {
+      if (!session) return;
+      const next = session.idx + delta;
+      if (next >= 0 && next < session.items.length) {
+        session.idx = next;
+        renderCurrentQuestion();
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      if (!session) return;
+      const id = session.items[session.idx].id;
+      const i = store.bookmarkedIds.indexOf(id);
+      if (i >= 0) store.bookmarkedIds.splice(i, 1);
+      else store.bookmarkedIds.push(id);
+      saveStore(); sfxFlip();
+      renderCurrentQuestion();
+    }
+
+    function addWrongId(id) {
+      if (!store.wrongIds.includes(id)) {
+        store.wrongIds.push(id);
+        saveStore();
+      }
+    }
+
+    function openNavDrawer() {
+      if (!session) return;
+      const grid = document.getElementById('drawerNavGrid');
+      grid.innerHTML = session.items.map((it, i) => {
+        let cls = 'nav-num';
+        if (i === session.idx) cls += ' current';
+        if (it.revealed) cls += it.options[it.selectedIdx]?.isCorrect ? ' correct' : ' wrong';
+        else if (it.selectedIdx !== null) cls += ' answered';
+        if (store.bookmarkedIds.includes(it.id)) cls += ' bookmarked';
+        return `<button class="${cls}" onclick="session.idx=${i}; closeNavDrawer(); renderCurrentQuestion();">${i + 1}</button>`;
+      }).join('');
+      document.getElementById('navDrawer').classList.add('open');
+    }
+    function closeNavDrawer() { document.getElementById('navDrawer').classList.remove('open'); }
+
+    function confirmExitExam() {
+      openModal('ออกจากห้องสอบ?', 'ความคืบหน้ารอบนี้จะไม่ถูกบันทึกเป็นประวัติการสอบ ยืนยันออกหรือไม่เจ้าคะ?', () => {
+        clearInterval(timerInterval); session = null; switchTab('exam-hub');
+      });
+    }
+    function confirmSubmitExam() {
+      if (!session) return;
+      const unanswered = session.items.filter(x => x.selectedIdx === null).length;
+      const msg = unanswered > 0 ? `ยังเหลืออีก ${unanswered} ข้อที่ออเจ้ายังไม่ได้ตอบ ต้องการส่งข้อสอบเลยหรือไม่?` : 'ออเจ้าทำครบทุกข้อแล้ว พร้อมส่งตรวจและรับใบประกาศฯ หรือไม่?';
+      openModal('ส่งข้อสอบสำนักหลวง', msg, () => finishExam());
+    }
+
+    /* =====================================================================
+       9. FINISH EXAM, RESULTS, CERTIFICATE & RADAR CHART
+       ===================================================================== */
+    let lastFinishedSession = null;
+
+    function finishExam() {
+      if (!session || session.finished) return;
+      clearInterval(timerInterval);
+      session.finished = true;
+      session.elapsedSec = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+
+      let correctCount = 0;
+      const wrongRoundIds = [];
+      session.items.forEach(it => {
+        it.revealed = true;
+        if (it.selectedIdx !== null && it.options[it.selectedIdx].isCorrect) {
+          correctCount++;
+        } else {
+          addWrongId(it.id);
+          wrongRoundIds.push(it.id);
+        }
+      });
+
+      const total = session.items.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const rank = getRank(pct);
+
+      store.attempts++;
+      if (pct > store.bestPercent) store.bestPercent = pct;
+      store.history.unshift({
+        date: new Date().toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'numeric' }),
+        mode: session.mode === 'timed' ? 'จับเวลา' : session.mode === 'practice' ? 'ฝึกซ้อม' : 'ประลองปัญญา',
+        total, score: correctCount, pct, rank: rank.title
+      });
+      store.history = store.history.slice(0, 15);
+      saveStore();
+
+      lastFinishedSession = { ...session, correctCount, total, pct, rank, wrongRoundIds };
+      sfxGong();
+      if (pct >= 80) launchConfetti();
+
+      // Populate Certificate
+      document.getElementById('certNameInput').value = store.playerName || '';
+      document.getElementById('certRankTitle').textContent = `${rank.badge} ${rank.title}`;
+      const em = Math.floor(session.elapsedSec / 60), es = session.elapsedSec % 60;
+      document.getElementById('certStatsRow').innerHTML = `
+        <div class="cert-stat"><div class="text-xs text-muted">คะแนนรวม</div><strong class="font-serif text-gold">${correctCount} / ${total}</strong></div>
+        <div class="cert-stat"><div class="text-xs text-muted">ร้อยละ</div><strong class="font-serif text-gold">${pct}%</strong></div>
+        <div class="cert-stat"><div class="text-xs text-muted">เวลาที่ใช้</div><strong class="font-serif">${em} น. ${es} วิ.</strong></div>
+      `;
+      document.getElementById('certDateLine').textContent = `ออกให้ ณ วันที่ ${toThaiDigits(new Date().toLocaleDateString('th-TH', { day:'numeric', month:'long', year:'numeric' }))}`;
+      document.getElementById('retryWrongRoundBtn').style.display = wrongRoundIds.length ? 'inline-flex' : 'none';
+
+      renderAnalyticsCharts(session.items);
+      renderResultReview('all');
+      switchTab('results');
+    }
+
+    function savePlayerName(val) { store.playerName = val; saveStore(); }
+
+    function renderAnalyticsCharts(items) {
+      const catStats = CATEGORIES.map(c => {
+        const list = items.filter(it => it.category === c.id);
+        const ok = list.filter(it => it.selectedIdx !== null && it.options[it.selectedIdx].isCorrect).length;
+        const pct = list.length ? Math.round((ok / list.length) * 100) : null;
+        return { ...c, total: list.length, ok, pct };
+      });
+
+      // Hexagonal SVG Radar Chart
+      const cx = 140, cy = 135, R = 95;
+      const pts = (radius) => CATEGORIES.map((_, i) => {
+        const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        return [cx + Math.cos(a) * radius, cy + Math.sin(a) * radius];
+      });
+      const rings = [0.25, 0.5, 0.75, 1].map(f =>
+        `<polygon points="${pts(R * f).map(p => p.join(',')).join(' ')}" fill="none" stroke="rgba(230,201,115,0.22)" stroke-width="1"/>`
+      ).join('');
+      const axes = pts(R).map(p => `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="rgba(230,201,115,0.18)" stroke-width="1"/>`).join('');
+      const dataPts = catStats.map((s, i) => {
+        const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        const r = R * ((s.pct ?? 0) / 100);
+        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+      });
+      const labels = catStats.map((s, i) => {
+        const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        const lx = cx + Math.cos(a) * (R + 22);
+        const ly = cy + Math.sin(a) * (R + 22);
+        return `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="var(--text-secondary)">${s.icon} ${s.pct ?? '-'}%</text>`;
+      }).join('');
+
+      document.getElementById('radarChartContainer').innerHTML = `
+        <svg viewBox="0 0 280 270" style="width:100%; max-width:300px; margin:0 auto; display:block;">
+          ${rings}${axes}
+          <polygon points="${dataPts.map(p => p.join(',')).join(' ')}" fill="rgba(56,142,104,0.28)" stroke="#E6C973" stroke-width="2"/>
+          ${dataPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#E6C973"/>`).join('')}
+          ${labels}
+        </svg>`;
+
+      // Bar Breakdown
+      document.getElementById('barChartContainer').innerHTML = catStats.map(s => {
+        const pct = s.pct ?? 0;
+        const color = s.pct === null ? 'var(--text-muted)' : pct >= 80 ? 'var(--jade)' : pct >= 60 ? 'var(--gold)' : 'var(--danger)';
+        return `<div class="bar-row">
+          <div class="bar-head"><span>${s.icon} ${s.short}</span><strong>${s.pct === null ? 'ไม่ได้สอบ' : `${s.ok}/${s.total} (${pct}%)`}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+        </div>`;
+      }).join('');
+
+      const weak = catStats.filter(s => s.pct !== null && s.pct < 60);
+      document.getElementById('weakAdviceBox').innerHTML = weak.length
+        ? `💡 <strong>หมวดที่ควรเร่งทบทวน:</strong> ${weak.map(w => w.short).join(', ')} — ลองเปิดคัมภีร์ช็อตโน้ตหรือบัตรคำใบลานทบทวนเพิ่มเติมนะเจ้าคะ`
+        : '🌟 <strong>ยอดเยี่ยมยิ่งนัก!</strong> ออเจ้าทำได้ ≥ 60% ครบทุกหมวดที่ลงสอบ ไม่มีจุดอ่อนวิกฤตเลยเจ้าค่ะ!';
+    }
+
+    function renderResultReview(filter = 'all', btnEl = null) {
+      if (btnEl) {
+        document.querySelectorAll('#reviewFilterPills .pill-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      if (!lastFinishedSession) return;
+      const list = lastFinishedSession.items.filter(it => {
+        const ok = it.selectedIdx !== null && it.options[it.selectedIdx].isCorrect;
+        if (filter === 'wrong') return !ok;
+        if (filter === 'correct') return ok;
+        if (filter === 'bookmarked') return store.bookmarkedIds.includes(it.id);
+        return true;
+      });
+      const container = document.getElementById('resultReviewList');
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center text-muted" style="padding:20px;">ไม่มีรายการในตัวกรองนี้เจ้าค่ะ</div>`;
+        return;
+      }
+      container.innerHTML = list.map((it, idx) => {
+        const chosen = it.selectedIdx !== null ? it.options[it.selectedIdx] : null;
+        const right = it.options.find(o => o.isCorrect);
+        const ok = chosen && chosen.isCorrect;
+        return `<div class="surface-soft mb-3" style="box-shadow:inset 3px 0 0 ${ok ? 'var(--jade)' : 'var(--danger)'};">
+          <div class="flex justify-between gap-2 text-xs text-muted mb-1">
+            <span>${getCat(it.category).icon} ${getCat(it.category).short}</span>
+            <span style="color:${ok ? 'var(--jade)' : 'var(--danger)'}; font-weight:700;">${ok ? '✓ ตอบถูก' : '✕ ตอบผิด'}</span>
+          </div>
+          <div class="font-serif mb-2" style="font-weight:600;">${idx + 1}. ${escapeHtml(it.question)}</div>
+          <div class="text-sm"><strong>คำตอบของออเจ้า:</strong> ${chosen ? escapeHtml(chosen.text) : '<span class="text-muted">ไม่ได้ตอบ</span>'}</div>
+          <div class="text-sm text-jade"><strong>คำตอบที่ถูกต้อง:</strong> ${escapeHtml(right.text)}</div>
+          <div class="tip-box mt-2">💡 ${escapeHtml(it.tip)}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function retrySameSetup() { startExam(); }
+    function practiceWrongFromLastRound() {
+      if (!lastFinishedSession) return;
+      const qs = QUESTION_BANK.filter(q => lastFinishedSession.wrongRoundIds.includes(q.id));
+      if (qs.length) startExam(qs, 'practice');
+    }
+
+    /* =====================================================================
+       10. CHEAT SHEET NOTES
+       ===================================================================== */
+    function filterNotes(q) {
+      const kw = (q || '').trim().toLowerCase();
+      const filtered = CHEAT_NOTES.filter(n => !kw || n.title.toLowerCase().includes(kw) || n.html.toLowerCase().includes(kw));
+      document.getElementById('notesContainer').innerHTML = filtered.length
+        ? filtered.map(n => `<div class="surface-card"><h3 class="font-serif text-gold" style="margin-top:0;">${n.title}</h3>${n.html}</div>`).join('')
+        : `<div class="surface-card text-center text-muted" style="grid-column:1/-1;">ไม่พบเนื้อหาที่ค้นหา ลองพิมพ์คำอื่นเช่น "ยักยอก" หรือ "15%" เจ้าค่ะ</div>`;
+    }
+
+    /* =====================================================================
+       11. 3D FLASHCARDS
+       ===================================================================== */
+    let flashDeck = [...FLASHCARDS];
+    let flashIdx = 0;
+
+    function initFlashFilter() {
+      const sel = document.getElementById('flashCatFilter');
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id; opt.textContent = `${c.icon} ${c.short} (5 ใบ)`;
+        sel.appendChild(opt);
+      });
+    }
+    function filterFlashcards() {
+      const v = document.getElementById('flashCatFilter').value;
+      flashDeck = v === 'all' ? [...FLASHCARDS] : FLASHCARDS.filter(f => f.cat === v);
+      flashIdx = 0;
+      document.getElementById('flashCardEl').classList.remove('flipped');
+      renderFlashcard();
+    }
+    function shuffleFlashcards() {
+      flashDeck = fisherYates(flashDeck); flashIdx = 0;
+      document.getElementById('flashCardEl').classList.remove('flipped');
+      sfxFlip(); renderFlashcard();
+    }
+    function renderFlashcard() {
+      const card = flashDeck[flashIdx]; if (!card) return;
+      const cat = getCat(card.cat);
+      document.getElementById('flashCatBadge').textContent = `${cat.icon} ${cat.short}`;
+      document.getElementById('flashFrontText').textContent = card.f;
+      document.getElementById('flashBackText').textContent = card.b;
+      const mastered = store.flashMastered.length;
+      document.getElementById('flashProgressFill').style.width = `${Math.round((mastered / FLASHCARDS.length) * 100)}%`;
+      document.getElementById('flashCounterText').textContent = `ใบที่ ${flashIdx + 1} / ${flashDeck.length} • จำแม่นแล้ว ${mastered} / ${FLASHCARDS.length} ใบ`;
+    }
+    function flipFlashcard() {
+      document.getElementById('flashCardEl').classList.toggle('flipped');
+      sfxFlip();
+    }
+    function moveFlashcard(delta) {
+      flashIdx = (flashIdx + delta + flashDeck.length) % flashDeck.length;
+      document.getElementById('flashCardEl').classList.remove('flipped');
+      sfxFlip(); renderFlashcard();
+    }
+    function markFlashcard(known) {
+      const key = flashDeck[flashIdx].f;
+      if (known && !store.flashMastered.includes(key)) store.flashMastered.push(key);
+      if (!known) store.flashMastered = store.flashMastered.filter(k => k !== key);
+      saveStore(); if (known) sfxCorrect();
+      moveFlashcard(1);
+    }
+
+    /* =====================================================================
+       12. ARCHIVE (WRONG & BOOKMARKED)
+       ===================================================================== */
+    let archiveTab = 'wrong';
+    function setArchiveTab(tab) {
+      archiveTab = tab;
+      document.getElementById('archTabWrong').classList.toggle('active', tab === 'wrong');
+      document.getElementById('archTabBookmark').classList.toggle('active', tab === 'bookmarked');
+      renderArchive();
+    }
+    function renderArchive() {
+      const ids = archiveTab === 'wrong' ? store.wrongIds : store.bookmarkedIds;
+      const qs = QUESTION_BANK.filter(q => ids.includes(q.id));
+      document.getElementById('archiveCountText').textContent = `ทั้งหมด ${qs.length} ข้อ`;
+      document.getElementById('practiceArchiveBtn').disabled = qs.length === 0;
+      const list = document.getElementById('archiveList');
+      if (!qs.length) {
+        list.innerHTML = `<div class="surface-soft text-center text-muted">ยังไม่มีข้อสอบในคลังนี้เจ้าค่ะ</div>`;
+        return;
+      }
+      list.innerHTML = qs.map(q => {
+        const right = q.options.find(o => o.isCorrect);
+        return `<div class="surface-soft mb-2">
+          <div class="flex justify-between gap-2 text-xs text-muted mb-1">
+            <span>${getCat(q.category).icon} ${getCat(q.category).short}</span>
+            <button class="btn btn-ghost btn-sm" style="padding:2px 8px;" onclick="removeArchiveItem(${q.id})">ลบ</button>
+          </div>
+          <div class="font-serif" style="font-weight:600;">${escapeHtml(q.question)}</div>
+          <div class="text-sm text-jade mt-1">✓ ${escapeHtml(right.text)}</div>
+          <div class="text-xs text-muted mt-1">💡 ${escapeHtml(q.tip)}</div>
+        </div>`;
+      }).join('');
+    }
+    function removeArchiveItem(id) {
+      if (archiveTab === 'wrong') store.wrongIds = store.wrongIds.filter(x => x !== id);
+      else store.bookmarkedIds = store.bookmarkedIds.filter(x => x !== id);
+      saveStore(); renderArchive();
+    }
+    function startArchivePractice() {
+      const ids = archiveTab === 'wrong' ? store.wrongIds : store.bookmarkedIds;
+      const qs = QUESTION_BANK.filter(q => ids.includes(q.id));
+      if (qs.length) startExam(qs, 'practice');
+    }
+    function confirmClearArchive() {
+      openModal('ล้างรายการชุดนี้?', 'ต้องการล้างรายการทั้งหมดในแท็บนี้หรือไม่เจ้าคะ?', () => {
+        if (archiveTab === 'wrong') store.wrongIds = [];
+        else store.bookmarkedIds = [];
+        saveStore(); renderArchive();
+      });
+    }
+
+    /* =====================================================================
+       13. HISTORY & ACHIEVEMENTS
+       ===================================================================== */
+    function renderHistory() {
+      document.getElementById('achievementsGrid').innerHTML = [...RANKS].reverse().map(r => {
+        const unlocked = store.bestPercent >= r.min && store.attempts > 0;
+        return `<div class="ach-card ${unlocked ? 'unlocked' : 'locked'}">
+          <div style="font-size:2rem;">${r.badge}</div>
+          <div class="font-serif" style="font-weight:700; margin-top:4px;">${r.title}</div>
+          <div class="text-xs text-muted">${r.desc} • ${unlocked ? 'ปลดล็อกแล้ว ✓' : 'ยังไม่ปลดล็อก'}</div>
+        </div>`;
+      }).join('');
+
+      const tbody = document.querySelector('#historyTable tbody');
+      if (!store.history.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">ยังไม่มีประวัติการสอบ ลองลงสนามสอบรอบแรกได้เลยเจ้าค่ะ!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = store.history.map(h => `
+        <tr>
+          <td>${escapeHtml(h.date)}</td>
+          <td>${escapeHtml(h.mode)}</td>
+          <td>${h.total} ข้อ</td>
+          <td>${h.score}/${h.total}</td>
+          <td class="text-gold"><strong>${h.pct}%</strong></td>
+          <td>${escapeHtml(h.rank)}</td>
+        </tr>`).join('');
+    }
+    function confirmResetAllStats() {
+      openModal('ล้างสถิติทั้งหมด?', 'คะแนนสูงสุด ประวัติการสอบ ข้อพลาด และความจำบัตรคำจะถูกรีเซ็ตทั้งหมด ยืนยันหรือไม่?', () => {
+        store = { theme: store.theme, sound: store.sound, motion: store.motion, playerName: '', bestPercent: 0, attempts: 0, wrongIds: [], bookmarkedIds: [], history: [], flashMastered: [] };
+        saveStore(); renderHistory(); renderHubStats();
+      });
+    }
+
+    /* =====================================================================
+       14. KEYBOARD SHORTCUTS & INIT
+       ===================================================================== */
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const examActive = document.getElementById('view-exam-room').classList.contains('active');
+      const flashActive = document.getElementById('view-flashcards').classList.contains('active');
+      if (examActive && session) {
+        if (['1','2','3','4'].includes(e.key)) selectOption(Number(e.key) - 1);
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') goQuestion(1);
+        else if (e.key === 'ArrowLeft') goQuestion(-1);
+        else if (e.key.toLowerCase() === 'h') revealHint();
+        else if (e.key.toLowerCase() === 'b') toggleCurrentBookmark();
+      } else if (flashActive) {
+        if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+        else if (e.key === 'ArrowRight') moveFlashcard(1);
+        else if (e.key === 'ArrowLeft') moveFlashcard(-1);
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('load', () => {
+      applyTheme();
+      syncSoundUI();
+      document.getElementById('motionToggleBtn').classList.toggle('active', store.motion);
+      resizeCanvases();
+      initParticles();
+      animateAmbient();
+      renderHubStats();
+      renderCategoryGrid();
+      initFlashFilter();
+      filterNotes('');
+    });
+  </script>
+</body>
+</html>
+```
